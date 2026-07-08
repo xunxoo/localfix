@@ -1,0 +1,181 @@
+package com.junsu.localfix.auth;
+
+import com.junsu.localfix.auth.dto.LoginRequest;
+import com.junsu.localfix.auth.dto.LoginResponse;
+import com.junsu.localfix.auth.dto.RegisterRequest;
+import com.junsu.localfix.auth.dto.TokenResponse;
+import com.junsu.localfix.common.exception.DuplicateLoginIdException;
+import com.junsu.localfix.common.exception.InvalidCredentialsException;
+import com.junsu.localfix.common.exception.InvalidRefreshTokenException;
+import com.junsu.localfix.security.JwtUtil;
+import com.junsu.localfix.security.RefreshTokenService;
+import com.junsu.localfix.user.User;
+import com.junsu.localfix.user.UserRepository;
+import com.junsu.localfix.user.UserRole;
+import jakarta.servlet.http.HttpServletResponse;
+import jakarta.validation.Valid;
+import org.springframework.beans.factory.annotation.Value;
+import org.springframework.http.HttpHeaders;
+import org.springframework.http.ResponseCookie;
+import org.springframework.http.ResponseEntity;
+import org.springframework.security.crypto.password.PasswordEncoder;
+import org.springframework.web.bind.annotation.*;
+
+import java.nio.charset.StandardCharsets;
+import java.security.MessageDigest;
+import java.time.Duration;
+
+@RestController
+@RequestMapping("/auth")
+public class AuthController {
+
+    private static final String REFRESH_COOKIE_NAME = "refreshToken";
+    private static final String REFRESH_COOKIE_PATH = "/auth";
+
+    private final UserRepository userRepository;
+    private final PasswordEncoder passwordEncoder;
+    private final JwtUtil jwtUtil;
+    private final RefreshTokenService refreshTokenService;
+
+    @Value("${admin.signup-code}")
+    private String adminSignupCode;
+
+    @Value("${app.cookie.secure}")
+    private boolean cookieSecure;
+
+    public AuthController(
+            UserRepository userRepository,
+            PasswordEncoder passwordEncoder,
+            JwtUtil jwtUtil,
+            RefreshTokenService refreshTokenService
+    ) {
+        this.userRepository = userRepository;
+        this.passwordEncoder = passwordEncoder;
+        this.jwtUtil = jwtUtil;
+        this.refreshTokenService = refreshTokenService;
+    }
+
+    @PostMapping("/register")
+    public String register(@Valid @RequestBody RegisterRequest request) {
+
+        if (userRepository.findByLoginId(request.getLoginId()).isPresent()) {
+            throw new DuplicateLoginIdException("이미 존재하는 아이디입니다.");
+        }
+
+        UserRole role = UserRole.USER;
+
+        if (request.getAdminCode() != null && MessageDigest.isEqual(
+                adminSignupCode.getBytes(StandardCharsets.UTF_8),
+                request.getAdminCode().getBytes(StandardCharsets.UTF_8)
+        )) {
+            role = UserRole.ADMIN;
+        }
+
+        User user = new User(
+                request.getLoginId(),
+                passwordEncoder.encode(request.getPassword()),
+                request.getName(),
+                request.getEmail(),
+                role
+        );
+
+        userRepository.save(user);
+
+        return "회원가입 성공";
+    }
+
+    @PostMapping("/login")
+    public LoginResponse login(
+            @RequestBody LoginRequest request,
+            HttpServletResponse response
+    ) {
+
+        User user = userRepository.findByLoginId(request.getLoginId())
+                .orElseThrow(() -> new InvalidCredentialsException("아이디 또는 비밀번호가 올바르지 않습니다."));
+
+        if (!passwordEncoder.matches(
+                request.getPassword(),
+                user.getPassword()
+        )) {
+            throw new InvalidCredentialsException("아이디 또는 비밀번호가 올바르지 않습니다.");
+        }
+
+        String accessToken = jwtUtil.generateToken(user.getLoginId(), user.getRole().name());
+        String refreshToken = refreshTokenService.issue(user.getId());
+
+        addRefreshCookie(response, refreshToken);
+
+        return new LoginResponse(
+                user.getId(),
+                user.getLoginId(),
+                user.getName(),
+                user.getEmail(),
+                user.getRole().name(),
+                accessToken
+        );
+    }
+
+    // access token 재발급: 쿠키의 refresh token을 검증 후 rotation(폐기 + 재발급)한다
+    @PostMapping("/refresh")
+    public TokenResponse refresh(
+            @CookieValue(value = REFRESH_COOKIE_NAME, required = false) String refreshTokenCookie,
+            HttpServletResponse response
+    ) {
+
+        if (refreshTokenCookie == null) {
+            throw new InvalidRefreshTokenException("refresh token이 존재하지 않습니다.");
+        }
+
+        RefreshTokenService.RotationResult rotation = refreshTokenService.rotate(refreshTokenCookie);
+
+        User user = userRepository.findById(rotation.userId())
+                .orElseThrow(() -> new InvalidRefreshTokenException("사용자를 찾을 수 없습니다."));
+
+        String accessToken = jwtUtil.generateToken(user.getLoginId(), user.getRole().name());
+
+        addRefreshCookie(response, rotation.newRawToken());
+
+        return new TokenResponse(accessToken);
+    }
+
+    @PostMapping("/logout")
+    public ResponseEntity<Void> logout(
+            @CookieValue(value = REFRESH_COOKIE_NAME, required = false) String refreshTokenCookie,
+            HttpServletResponse response
+    ) {
+
+        if (refreshTokenCookie != null) {
+            refreshTokenService.revoke(refreshTokenCookie);
+        }
+
+        expireRefreshCookie(response);
+
+        return ResponseEntity.noContent().build();
+    }
+
+    private void addRefreshCookie(HttpServletResponse response, String rawRefreshToken) {
+
+        ResponseCookie cookie = ResponseCookie.from(REFRESH_COOKIE_NAME, rawRefreshToken)
+                .httpOnly(true)
+                .secure(cookieSecure)
+                .sameSite("Strict")
+                .path(REFRESH_COOKIE_PATH)
+                .maxAge(Duration.ofMillis(refreshTokenService.getRefreshExpirationMillis()))
+                .build();
+
+        response.addHeader(HttpHeaders.SET_COOKIE, cookie.toString());
+    }
+
+    private void expireRefreshCookie(HttpServletResponse response) {
+
+        ResponseCookie cookie = ResponseCookie.from(REFRESH_COOKIE_NAME, "")
+                .httpOnly(true)
+                .secure(cookieSecure)
+                .sameSite("Strict")
+                .path(REFRESH_COOKIE_PATH)
+                .maxAge(0)
+                .build();
+
+        response.addHeader(HttpHeaders.SET_COOKIE, cookie.toString());
+    }
+}

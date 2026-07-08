@@ -1,0 +1,43 @@
+name: Deploy
+
+# main 브랜치 푸시 시 EC2에 SSM Send-Command로 배포한다.
+# SSH 키를 GitHub Secrets에 두지 않기 위해 SSM을 사용 — EC2 인스턴스에는
+# 이미 리포지토리가 clone되어 있고, IAM Role에 ssm:SendCommand 대상 권한이 있어야 한다.
+#
+# 필요한 GitHub Secrets:
+#   AWS_ACCESS_KEY_ID, AWS_SECRET_ACCESS_KEY, AWS_REGION
+#   EC2_INSTANCE_ID — 배포 대상 인스턴스 ID
+
+on:
+  push:
+    branches: [main]
+
+jobs:
+  test:
+    uses: ./.github/workflows/ci.yml
+
+  deploy:
+    needs: test
+    runs-on: ubuntu-latest
+
+    steps:
+      - name: Configure AWS credentials
+        uses: aws-actions/configure-aws-credentials@v4
+        with:
+          aws-access-key-id: ${{ secrets.AWS_ACCESS_KEY_ID }}
+          aws-secret-access-key: ${{ secrets.AWS_SECRET_ACCESS_KEY }}
+          aws-region: ${{ secrets.AWS_REGION }}
+
+      - name: Deploy via SSM
+        run: |
+          aws ssm send-command \
+            --instance-ids "${{ secrets.EC2_INSTANCE_ID }}" \
+            --document-name "AWS-RunShellScript" \
+            --comment "LocalFix backend deploy (${{ github.sha }})" \
+            --parameters commands='[
+              "cd /opt/localfix",
+              "git pull origin main",
+              "./scripts/load-env.sh",
+              "docker compose build backend",
+              "docker compose up -d"
+            ]'

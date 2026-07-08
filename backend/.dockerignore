@@ -1,0 +1,12 @@
+.git
+.gradle
+build
+uploads
+*.log
+src/main/resources/application-local.yaml
+.env
+.idea
+*.iml
+HELP.md
+README.md
+REFACTORING_PLAN.md

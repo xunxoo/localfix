@@ -1,0 +1,38 @@
+jwt:
+  secret: test-secret-key-must-be-long-enough-for-hmac-sha256-signing
+  expiration: 3600000
+  refresh-expiration: 604800000
+
+admin:
+  signup-code: TEST_ADMIN_CODE
+
+file:
+  upload-dir: build/test-uploads
+
+gemini:
+  api-key: test-gemini-key
+  base-url: https://example.invalid
+
+kakao:
+  rest-api-key: test-kakao-key
+
+app:
+  cors:
+    allowed-origins: http://localhost:5173
+  cookie:
+    secure: false
+
+spring:
+  datasource:
+    url: jdbc:h2:mem:localfix-test;DB_CLOSE_DELAY=-1;MODE=MySQL
+    driver-class-name: org.h2.Driver
+    username: sa
+    password:
+  jpa:
+    hibernate:
+      ddl-auto: create-drop
+    show-sql: false
+  # Flyway 마이그레이션은 MySQL 문법(enum 컬럼 등) 기준이라 H2에는 그대로 안 맞는다.
+  # 테스트는 이전과 동일하게 Hibernate ddl-auto:create-drop으로 스키마를 만든다.
+  flyway:
+    enabled: false

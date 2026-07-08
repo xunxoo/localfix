@@ -1,0 +1,15 @@
+spring:
+  jpa:
+    hibernate:
+      ddl-auto: validate
+    show-sql: true
+
+app:
+  cors:
+    allowed-origins: http://localhost:5173
+  cookie:
+    secure: false
+
+logging:
+  level:
+    org.springframework.web.reactive.function.client: DEBUG

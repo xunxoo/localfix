@@ -1,0 +1,15 @@
+spring:
+  datasource:
+    password: your-db-password
+
+gemini:
+  api-key: your-gemini-api-key
+
+kakao:
+  rest-api-key: your-kakao-rest-api-key
+
+jwt:
+  secret: your-jwt-secret
+
+admin:
+  signup-code: your-admin-signup-code
