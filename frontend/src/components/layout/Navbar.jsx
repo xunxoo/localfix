@@ -1,5 +1,4 @@
 import { Link, useNavigate } from "react-router-dom";
-import { Plus } from "lucide-react";
 import { useAuth } from "../../context/AuthContext";
 import LogoMark from "../common/LogoMark";
 import "./Navbar.css";
@@ -116,8 +115,6 @@ function Navbar() {
                                         to="/user/reports/new"
                                         className="report-button"
                                     >
-
-                                        <Plus size={18} />
 
                                         신고하기
 
