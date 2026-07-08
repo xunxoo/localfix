@@ -1,0 +1,42 @@
+[
+    {
+        "name": "중구",
+        "population": 179030
+    },
+    {
+        "name": "동구",
+        "population": 57926
+    },
+    {
+        "name": "미추홀구",
+        "population": 418211
+    },
+    {
+        "name": "연수구",
+        "population": 410290
+    },
+    {
+        "name": "남동구",
+        "population": 479149
+    },
+    {
+        "name": "부평구",
+        "population": 488191
+    },
+    {
+        "name": "계양구",
+        "population": 276309
+    },
+    {
+        "name": "서구",
+        "population": 662875
+    },
+    {
+        "name": "강화군",
+        "population": 69681
+    },
+    {
+        "name": "옹진군",
+        "population": 19340
+    }
+]

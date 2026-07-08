@@ -1,0 +1,126 @@
+[
+    {
+        "name": "수원시",
+        "population": 1185770
+    },
+    {
+        "name": "성남시",
+        "population": 902344
+    },
+    {
+        "name": "의정부시",
+        "population": 461917
+    },
+    {
+        "name": "안양시",
+        "population": 562305
+    },
+    {
+        "name": "부천시",
+        "population": 755453
+    },
+    {
+        "name": "광명시",
+        "population": 303666
+    },
+    {
+        "name": "평택시",
+        "population": 619670
+    },
+    {
+        "name": "동두천시",
+        "population": 86265
+    },
+    {
+        "name": "안산시",
+        "population": 609240
+    },
+    {
+        "name": "고양시",
+        "population": 1057438
+    },
+    {
+        "name": "과천시",
+        "population": 80832
+    },
+    {
+        "name": "구리시",
+        "population": 187782
+    },
+    {
+        "name": "남양주시",
+        "population": 727440
+    },
+    {
+        "name": "오산시",
+        "population": 253590
+    },
+    {
+        "name": "시흥시",
+        "population": 514831
+    },
+    {
+        "name": "군포시",
+        "population": 249462
+    },
+    {
+        "name": "의왕시",
+        "population": 164221
+    },
+    {
+        "name": "하남시",
+        "population": 327495
+    },
+    {
+        "name": "용인시",
+        "population": 1090211
+    },
+    {
+        "name": "파주시",
+        "population": 533387
+    },
+    {
+        "name": "이천시",
+        "population": 224740
+    },
+    {
+        "name": "안성시",
+        "population": 198785
+    },
+    {
+        "name": "김포시",
+        "population": 484042
+    },
+    {
+        "name": "화성시",
+        "population": 998746
+    },
+    {
+        "name": "광주시",
+        "population": 399111
+    },
+    {
+        "name": "양주시",
+        "population": 297226
+    },
+    {
+        "name": "포천시",
+        "population": 140468
+    },
+    {
+        "name": "여주시",
+        "population": 113506
+    },
+    {
+        "name": "연천군",
+        "population": 42977
+    },
+    {
+        "name": "가평군",
+        "population": 62041
+    },
+    {
+        "name": "양평군",
+        "population": 126822
+    }
+]

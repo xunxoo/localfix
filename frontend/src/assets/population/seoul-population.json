@@ -1,0 +1,102 @@
+[
+    {
+        "name": "종로구",
+        "population": 136318
+    },
+    {
+        "name": "중구",
+        "population": 117558
+    },
+    {
+        "name": "용산구",
+        "population": 199648
+    },
+    {
+        "name": "성동구",
+        "population": 274517
+    },
+    {
+        "name": "광진구",
+        "population": 330905
+    },
+    {
+        "name": "동대문구",
+        "population": 352848
+    },
+    {
+        "name": "중랑구",
+        "population": 376386
+    },
+    {
+        "name": "성북구",
+        "population": 421762
+    },
+    {
+        "name": "강북구",
+        "population": 278041
+    },
+    {
+        "name": "도봉구",
+        "population": 298225
+    },
+    {
+        "name": "노원구",
+        "population": 481053
+    },
+    {
+        "name": "은평구",
+        "population": 453212
+    },
+    {
+        "name": "서대문구",
+        "population": 299810
+    },
+    {
+        "name": "마포구",
+        "population": 356487
+    },
+    {
+        "name": "양천구",
+        "population": 421247
+    },
+    {
+        "name": "강서구",
+        "population": 548515
+    },
+    {
+        "name": "구로구",
+        "population": 382633
+    },
+    {
+        "name": "금천구",
+        "population": 222503
+    },
+    {
+        "name": "영등포구",
+        "population": 371867
+    },
+    {
+        "name": "동작구",
+        "population": 371999
+    },
+    {
+        "name": "관악구",
+        "population": 477797
+    },
+    {
+        "name": "서초구",
+        "population": 414383
+    },
+    {
+        "name": "강남구",
+        "population": 552830
+    },
+    {
+        "name": "송파구",
+        "population": 650258
+    },
+    {
+        "name": "강동구",
+        "population": 499011
+    }
+]

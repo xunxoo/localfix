@@ -1,0 +1,19 @@
+/* =====================================================================
+   NoticeDetailPage
+   이 페이지는 unified.css의 "DETAIL PAGE TEMPLATE" 섹션을 그대로 사용합니다
+   (ReportDetailPage / InquiryDetailPage와 공유하는 동일한 템플릿).
+   ===================================================================== */
+
+/* 로딩/에러 상태가 페이지 전체 높이를 채우도록.
+   .report-detail-page는 신고/문의 상세와 공유하는 클래스라 여기서 직접 건드리면
+   안 되고, 반드시 .notice-detail-page로 스코프를 잡아야 함
+   (CSS가 라우트 상관없이 전역으로 번들링되기 때문에 새어나가면 다른 상세
+   페이지의 레이아웃까지 깨짐 — 실제로 .detail-container 가로폭이 깨졌던 원인). */
+.notice-detail-page {
+    display: flex;
+    flex-direction: column;
+}
+
+.notice-detail-page .detail-status-view {
+    flex: 1;
+}

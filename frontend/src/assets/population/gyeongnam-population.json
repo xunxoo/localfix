@@ -1,0 +1,74 @@
+[
+    {
+        "name": "창원시",
+        "population": 986273
+    },
+    {
+        "name": "진주시",
+        "population": 334651
+    },
+    {
+        "name": "통영시",
+        "population": 115890
+    },
+    {
+        "name": "사천시",
+        "population": 107882
+    },
+    {
+        "name": "김해시",
+        "population": 532777
+    },
+    {
+        "name": "밀양시",
+        "population": 98591
+    },
+    {
+        "name": "거제시",
+        "population": 229029
+    },
+    {
+        "name": "양산시",
+        "population": 361389
+    },
+    {
+        "name": "의령군",
+        "population": 24531
+    },
+    {
+        "name": "함안군",
+        "population": 56867
+    },
+    {
+        "name": "창녕군",
+        "population": 54445
+    },
+    {
+        "name": "고성군",
+        "population": 46808
+    },
+    {
+        "name": "남해군",
+        "population": 41143
+    },
+    {
+        "name": "하동군",
+        "population": 39596
+    },
+    {
+        "name": "산청군",
+        "population": 32638
+    },
+    {
+        "name": "함양군",
+        "population": 35141
+    },
+    {
+        "name": "거창군",
+        "population": 58846
+    },
+    {
+        "name": "합천군",
+        "population": 38854
+    }
+]

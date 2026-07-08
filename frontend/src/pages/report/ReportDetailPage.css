@@ -1,0 +1,63 @@
+/* =====================================================================
+   ReportDetailPage
+   이 페이지는 unified.css의 "DETAIL PAGE TEMPLATE" 섹션을 그대로 사용합니다
+   (InquiryDetailPage / NoticeDetailPage와 공유하는 동일한 템플릿).
+   페이지 고유 스타일이 필요해지면 이 파일에 추가하세요.
+   ===================================================================== */
+
+/* 관리자 상태 변경 (라벨 + 셀렉트/버튼을 한 줄에 배치 — 컨트롤이 오른쪽에
+   붙어서 카드 폭 대비 오른쪽이 비어 보이지 않도록) */
+.status-update-row {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    flex-wrap: wrap;
+    gap: 16px;
+}
+
+/* .detail-card .section-label의 margin-bottom:16px는 "타이틀 아래에 내용이
+   이어지는" 기본 레이아웃용 — 여기서는 타이틀이 컨트롤과 같은 줄에 나란히
+   있으므로 상쇄 */
+.status-update-row .section-label {
+    margin: 0;
+}
+
+.status-update-controls {
+    display: flex;
+    gap: 12px;
+}
+
+.status-update-controls select {
+    flex: 1;
+    max-width: 220px;
+    padding: 10px 12px;
+    border-radius: 8px;
+    border: 1px solid var(--neutral-200);
+    font-size: 14px;
+    font-weight: 600;
+    background: var(--neutral-white);
+    color: var(--neutral-900);
+    cursor: pointer;
+}
+
+.status-locked-message {
+    margin: 0;
+    font-size: 14px;
+    color: var(--text-secondary);
+}
+
+/* unified.css가 700px 이하에서 .button을 전부 width:100%로 만들기 때문에
+   (삭제하기/수정하기 같은 액션 버튼용) select와 한 줄에 두면 select가
+   찌그러짐 — 같은 기준(700px)에서 타이틀은 위, 셀렉트+버튼은 아래 줄로
+   자연스럽게 감기고 각각 세로로 쌓임 */
+@media (max-width: 700px) {
+    .status-update-controls {
+        flex: 1 1 100%;
+        flex-direction: column;
+    }
+
+    .status-update-controls select {
+        max-width: none;
+        width: 100%;
+    }
+}

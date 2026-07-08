@@ -1,0 +1,312 @@
+/* ============================================
+   LoginPage — Lumen 스타일 분할 화면 로그인
+   기능은 기존과 100% 동일, 디자인만 변경.
+   accent 색을 바꾸려면 --lp-accent 한 줄만 수정하세요
+   (예: 기존 인디고 브랜드 유지 시 #4F46E5).
+   ============================================ */
+
+.login-page {
+    --lp-accent: #6338F5;        /* 일렉트릭 바이올렛 — 단일 액센트 (CTA/워드마크/링크/포커스) */
+    --lp-accent-focus: #6338F5;
+    --lp-cta: #6338F5;
+    --lp-cta-ink: #ffffff;       /* 액센트 위 텍스트 */
+    --lp-ink: #1d1d1f;
+    --lp-muted: #7a7a7a;
+    --lp-hairline: #e0e0e0;
+    --lp-canvas: #ffffff;
+    --lp-tile: #1C1250;          /* 딥 인디고 캔버스 */
+
+    display: flex;
+    min-height: 100vh;
+    width: 100%;
+    font-family: Pretendard, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+    color: var(--lp-ink);
+    background: var(--lp-canvas);
+}
+
+/* ===========================
+   좌측 브랜드 패널
+=========================== */
+
+.login-brand {
+    position: relative;
+    flex: 1.05 1 0;
+    overflow: hidden;
+    background: var(--lp-tile);
+    color: #fff;
+    padding: 52px 56px;
+    display: flex;
+    flex-direction: column;
+}
+
+.login-brand > * {
+    position: relative;
+    z-index: 2;
+}
+
+/* 움직이는 셰이더 배경 — 다른 콘텐츠보다 뒤에 위치 */
+.login-brand > .shader-background {
+    z-index: 0;
+}
+
+.brand-mark {
+    display: flex;
+    align-items: center;
+    gap: 11px;
+    position: relative;
+    z-index: 2;
+}
+
+.brand-mark .mark {
+    width: 32px;
+    height: 32px;
+    border-radius: 9px;
+    flex-shrink: 0;
+}
+
+.brand-mark .brand-text {
+    display: flex;
+    flex-direction: column;
+}
+
+.brand-mark .brand-name {
+    font-size: 19px;
+    font-weight: 600;
+    letter-spacing: -0.3px;
+    line-height: 1.2;
+}
+
+.brand-mark .brand-subtitle {
+    margin-top: 3px;
+    font-size: 12px;
+    font-weight: 400;
+    color: #c9c2f0;
+}
+
+.brand-copy {
+    margin-top: 78px;
+    max-width: 440px;
+    position: relative;
+    z-index: 2;
+}
+
+.brand-copy h2 {
+    margin: 0;
+    font-size: 44px;
+    line-height: 1.07;
+    font-weight: 600;
+    letter-spacing: -0.5px;
+}
+
+.brand-copy p {
+    margin: 22px 0 0;
+    max-width: 380px;
+    font-size: 19px;
+    line-height: 1.5;
+    font-weight: 400;
+    color: #c9c2f0;
+}
+
+/* ===========================
+   우측 로그인 폼
+=========================== */
+
+.login-main {
+    flex: 1 1 0;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 44px 24px;
+}
+
+.login-box {
+    width: 100%;
+    max-width: 400px;
+}
+
+.login-head {
+    margin-bottom: 38px;
+}
+
+.login-head h1 {
+    margin: 0;
+    font-size: 34px;
+    line-height: 1.47;
+    font-weight: 600;
+    letter-spacing: -0.374px;
+    color: var(--lp-ink);
+}
+
+.login-head p {
+    margin: 12px 0 0;
+    font-size: 17px;
+    line-height: 1.47;
+    color: var(--lp-muted);
+}
+
+.login-form {
+    display: flex;
+    flex-direction: column;
+    gap: 20px;
+}
+
+.field {
+    display: flex;
+    flex-direction: column;
+    gap: 9px;
+}
+
+.field label {
+    font-size: 14px;
+    font-weight: 600;
+    letter-spacing: -0.224px;
+    color: var(--lp-ink);
+}
+
+.field input {
+    width: 100%;
+    height: 52px;
+    padding: 0 16px;
+    border: 1px solid var(--lp-hairline);
+    border-radius: 12px;
+    font-size: 17px;
+    letter-spacing: -0.374px;
+    font-family: inherit;
+    color: var(--lp-ink);
+    background: var(--lp-canvas);
+    outline: none;
+    transition: border-color 0.12s ease, box-shadow 0.12s ease;
+}
+
+.field input:focus {
+    border-color: var(--lp-accent-focus);
+    box-shadow: 0 0 0 3px rgba(99, 56, 245, 0.2);
+}
+
+.field input::placeholder {
+    color: var(--lp-muted);
+}
+
+.field-input {
+    position: relative;
+    display: flex;
+    align-items: center;
+}
+
+.field-input input {
+    padding-right: 50px;
+}
+
+.pw-toggle {
+    position: absolute;
+    right: 8px;
+    width: 38px;
+    height: 38px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    border: none;
+    background: transparent;
+    color: var(--lp-muted);
+    cursor: pointer;
+    border-radius: 8px;
+    padding: 0;
+    transition: color 0.12s ease;
+}
+
+.pw-toggle:hover {
+    color: var(--lp-ink);
+    transform: none;
+}
+
+/* ===========================
+   로그인 버튼 (Lumen pill CTA — 누를 때 scale)
+=========================== */
+
+.login-submit {
+    margin-top: 6px;
+    height: 52px;
+    border: none;
+    border-radius: 999px;
+    background: var(--lp-cta);
+    color: var(--lp-cta-ink);
+    font-size: 17px;
+    font-weight: 700;
+    font-family: inherit;
+    cursor: pointer;
+    transition: transform 0.12s ease, opacity 0.12s ease;
+}
+
+.login-submit:hover {
+    transform: none;
+}
+
+.login-submit:active:not(:disabled) {
+    transform: scale(0.97);
+}
+
+.login-submit:disabled {
+    opacity: 0.42;
+    cursor: default;
+}
+
+/* ===========================
+   푸터
+=========================== */
+
+.login-foot {
+    margin-top: 30px;
+    padding-top: 24px;
+    border-top: 1px solid rgba(0, 0, 0, 0.08);
+    text-align: center;
+}
+
+.login-foot p {
+    margin: 0;
+    font-size: 15px;
+    color: var(--lp-muted);
+}
+
+.foot-link {
+    color: var(--lp-accent);
+    text-decoration: none;
+    font-weight: 600;
+}
+
+.foot-link:hover {
+    text-decoration: underline;
+}
+
+/* ===========================
+   반응형 — 좁은 화면에서 브랜드 패널 숨김
+=========================== */
+
+@media (max-width: 860px) {
+    .login-brand {
+        display: none;
+    }
+}
+
+@media (max-width: 480px) {
+    .login-main {
+        padding: 32px 20px;
+    }
+
+    .login-head h1 {
+        font-size: 28px;
+    }
+
+    .login-head p {
+        font-size: 15px;
+    }
+
+    .field input {
+        height: 48px;
+        font-size: 16px;
+    }
+
+    .login-submit {
+        height: 48px;
+        font-size: 16px;
+    }
+}

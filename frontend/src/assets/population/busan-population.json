@@ -1,0 +1,66 @@
+[
+    {
+        "name": "중구",
+        "population": 36306
+    },
+    {
+        "name": "서구",
+        "population": 101216
+    },
+    {
+        "name": "동구",
+        "population": 83354
+    },
+    {
+        "name": "영도구",
+        "population": 100570
+    },
+    {
+        "name": "부산진구",
+        "population": 364912
+    },
+    {
+        "name": "동래구",
+        "population": 271097
+    },
+    {
+        "name": "남구",
+        "population": 254413
+    },
+    {
+        "name": "북구",
+        "population": 260736
+    },
+    {
+        "name": "해운대구",
+        "population": 370739
+    },
+    {
+        "name": "사하구",
+        "population": 282159
+    },
+    {
+        "name": "금정구",
+        "population": 205672
+    },
+    {
+        "name": "강서구",
+        "population": 153555
+    },
+    {
+        "name": "연제구",
+        "population": 211464
+    },
+    {
+        "name": "수영구",
+        "population": 168440
+    },
+    {
+        "name": "사상구",
+        "population": 192475
+    },
+    {
+        "name": "기장군",
+        "population": 175262
+    }
+]

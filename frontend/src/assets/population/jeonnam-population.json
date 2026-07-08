@@ -1,0 +1,90 @@
+[
+    {
+        "name": "목포시",
+        "population": 199524
+    },
+    {
+        "name": "여수시",
+        "population": 260502
+    },
+    {
+        "name": "순천시",
+        "population": 274131
+    },
+    {
+        "name": "나주시",
+        "population": 116691
+    },
+    {
+        "name": "광양시",
+        "population": 155975
+    },
+    {
+        "name": "담양군",
+        "population": 44031
+    },
+    {
+        "name": "곡성군",
+        "population": 27657
+    },
+    {
+        "name": "구례군",
+        "population": 24337
+    },
+    {
+        "name": "고흥군",
+        "population": 58976
+    },
+    {
+        "name": "보성군",
+        "population": 37559
+    },
+    {
+        "name": "화순군",
+        "population": 59909
+    },
+    {
+        "name": "장흥군",
+        "population": 33952
+    },
+    {
+        "name": "강진군",
+        "population": 31666
+    },
+    {
+        "name": "해남군",
+        "population": 62027
+    },
+    {
+        "name": "영암군",
+        "population": 50076
+    },
+    {
+        "name": "무안군",
+        "population": 95659
+    },
+    {
+        "name": "함평군",
+        "population": 29601
+    },
+    {
+        "name": "영광군",
+        "population": 53902
+    },
+    {
+        "name": "장성군",
+        "population": 43095
+    },
+    {
+        "name": "완도군",
+        "population": 44175
+    },
+    {
+        "name": "진도군",
+        "population": 27882
+    },
+    {
+        "name": "신안군",
+        "population": 42319
+    }
+]

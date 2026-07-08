@@ -1,0 +1,94 @@
+[
+    {
+        "name": "포항시",
+        "population": 487008
+    },
+    {
+        "name": "경주시",
+        "population": 243051
+    },
+    {
+        "name": "김천시",
+        "population": 132740
+    },
+    {
+        "name": "안동시",
+        "population": 151864
+    },
+    {
+        "name": "구미시",
+        "population": 402726
+    },
+    {
+        "name": "영주시",
+        "population": 96440
+    },
+    {
+        "name": "영천시",
+        "population": 94107
+    },
+    {
+        "name": "상주시",
+        "population": 89228
+    },
+    {
+        "name": "문경시",
+        "population": 64774
+    },
+    {
+        "name": "경산시",
+        "population": 263406
+    },
+    {
+        "name": "의성군",
+        "population": 47952
+    },
+    {
+        "name": "청송군",
+        "population": 24020
+    },
+    {
+        "name": "영양군",
+        "population": 15972
+    },
+    {
+        "name": "영덕군",
+        "population": 32560
+    },
+    {
+        "name": "청도군",
+        "population": 40021
+    },
+    {
+        "name": "고령군",
+        "population": 29545
+    },
+    {
+        "name": "성주군",
+        "population": 40461
+    },
+    {
+        "name": "칠곡군",
+        "population": 103537
+    },
+    {
+        "name": "예천군",
+        "population": 53422
+    },
+    {
+        "name": "봉화군",
+        "population": 28122
+    },
+    {
+        "name": "울진군",
+        "population": 46195
+    },
+    {
+        "name": "울릉군",
+        "population": 8768
+    },
+    {
+        "name": "군위군",
+        "population": 22622
+    }
+]

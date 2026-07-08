@@ -1,0 +1,62 @@
+[
+    {
+        "name": "천안시",
+        "population": 666182
+    },
+    {
+        "name": "공주시",
+        "population": 99757
+    },
+    {
+        "name": "보령시",
+        "population": 91260
+    },
+    {
+        "name": "아산시",
+        "population": 363678
+    },
+    {
+        "name": "서산시",
+        "population": 171136
+    },
+    {
+        "name": "논산시",
+        "population": 105977
+    },
+    {
+        "name": "계룡시",
+        "population": 45959
+    },
+    {
+        "name": "당진시",
+        "population": 172400
+    },
+    {
+        "name": "금산군",
+        "population": 48939
+    },
+    {
+        "name": "부여군",
+        "population": 57762
+    },
+    {
+        "name": "서천군",
+        "population": 46761
+    },
+    {
+        "name": "청양군",
+        "population": 30051
+    },
+    {
+        "name": "홍성군",
+        "population": 101566
+    },
+    {
+        "name": "예산군",
+        "population": 78318
+    },
+    {
+        "name": "태안군",
+        "population": 59039
+    }
+]

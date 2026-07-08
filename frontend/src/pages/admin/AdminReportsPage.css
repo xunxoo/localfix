@@ -1,0 +1,108 @@
+/* ==========================================================
+   AdminReportsPage
+   공통 디자인 시스템(unified.css)에 없는, 이 페이지에서만 쓰는 스타일만 유지
+   (page-title / report-subtitle / empty-box 기본 박스 / report-list /
+   report-card / report-image / report-title / report-badges / status-badge /
+   score-badge / report-category / report-date 는 전부 unified.css 소유)
+========================================================== */
+
+/* min-height:100vh를 두면 콘텐츠가 짧을 때(예: 신고 5개만 보이는 상태)
+   배경이 뷰포트 전체 높이로 늘어나면서 푸터가 그만큼 아래로 밀려나
+   버튼-푸터 간격이 홈페이지보다 훨씬 커 보임 — 홈페이지(.home)처럼
+   높이를 콘텐츠에 맡긴다. body 배경색과 동일해서 시각적 차이는 없음. */
+.admin-report-page {
+    background: var(--neutral-50);
+    color: var(--neutral-900);
+}
+
+/* bottom padding을 0으로 둬야 Footer.css의 .footer { margin-top: 80px }와
+   마지막 자식의 여백이 상쇄(margin collapse)되어 홈페이지(.report-section,
+   여백을 padding이 아닌 margin으로 처리)와 동일하게 정확히 80px만 남는다.
+   padding으로 여백을 주면 Footer의 margin-top과 상쇄되지 않고 그대로
+   더해져 훨씬 멀어 보인다. */
+.admin-report-container {
+    max-width: 1200px;
+    margin: 0 auto;
+    padding: 60px 20px 0;
+}
+
+.admin-report-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-end;
+    gap: 24px;
+    margin-bottom: 40px;
+}
+
+/* unified.css의 .report-subtitle은 폼 페이지(ReportCreatePage)를 위한
+   margin-bottom:40px을 갖고 있음 — 이 헤더 레이아웃에서는 AdminInquiryPage의
+   .inquiry-subtitle처럼 여백 없이 붙어야 함 */
+.admin-report-header .report-subtitle {
+    margin-bottom: 0;
+}
+
+/* Empty state — icon/heading/copy layered on top of unified.css's base .empty-box box */
+.empty-box svg {
+    color: var(--primary);
+}
+
+.empty-box h3 {
+    margin: 0;
+    font-size: 22px;
+    font-weight: 700;
+    color: var(--neutral-900);
+}
+
+.empty-box p {
+    margin: 0;
+    font-size: 15px;
+    color: var(--neutral-500);
+    line-height: 1.7;
+}
+
+/* ==========================================================
+   Accessibility
+   (.report-card / .report-image의 크기·hover는 unified.css의
+   기본값을 그대로 사용 — notice-card / inquiry-card와 디자인 통일)
+========================================================== */
+
+.report-card:focus-visible {
+    outline: 3px solid rgba(99, 56, 245, 0.2);
+    outline-offset: 4px;
+}
+
+/* ==========================================================
+   Scrollbar
+========================================================== */
+
+.admin-report-page ::-webkit-scrollbar {
+    width: 8px;
+    height: 8px;
+}
+
+.admin-report-page ::-webkit-scrollbar-thumb {
+    background: var(--neutral-300);
+    border-radius: var(--radius-full);
+}
+
+.admin-report-page ::-webkit-scrollbar-thumb:hover {
+    background: var(--neutral-400);
+}
+
+/* ==========================================================
+   Responsive
+========================================================== */
+
+@media (max-width: 900px) {
+    .admin-report-header {
+        flex-direction: column;
+        align-items: flex-start;
+        gap: 20px;
+    }
+}
+
+@media (max-width: 700px) {
+    .admin-report-container {
+        padding: 40px 16px 0;
+    }
+}

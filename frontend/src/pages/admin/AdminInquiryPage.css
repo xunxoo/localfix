@@ -1,0 +1,202 @@
+/* ==========================================================
+   AdminInquiryPage
+   공통 디자인 시스템(unified.css)에 없는, 이 페이지에서만 쓰는 스타일만 유지
+   (page-title / empty-box 기본 박스 / status-badge / report-category /
+   report-date 는 전부 unified.css 소유)
+========================================================== */
+
+/* min-height:100vh를 두면 콘텐츠가 짧을 때(예: 문의 5개만 보이는 상태)
+   배경이 뷰포트 전체 높이로 늘어나면서 푸터가 그만큼 아래로 밀려나
+   버튼-푸터 간격이 홈페이지보다 훨씬 커 보임 — 홈페이지(.home)처럼
+   높이를 콘텐츠에 맡긴다. body 배경색과 동일해서 시각적 차이는 없음. */
+.admin-inquiry-page {
+    background: var(--neutral-50);
+    color: var(--neutral-900);
+}
+
+/* bottom padding을 0으로 둬야 Footer.css의 .footer { margin-top: 80px }와
+   마지막 자식의 여백이 상쇄(margin collapse)되어 홈페이지(.report-section,
+   여백을 padding이 아닌 margin으로 처리)와 동일하게 정확히 80px만 남는다.
+   padding으로 여백을 주면 Footer의 margin-top과 상쇄되지 않고 그대로
+   더해져 훨씬 멀어 보인다. */
+.inquiry-container {
+    max-width: 1200px;
+    margin: 0 auto;
+    padding: 60px 20px 0;
+}
+
+.inquiry-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-end;
+    gap: 24px;
+    margin-bottom: 40px;
+}
+
+.inquiry-subtitle {
+    padding-left: 0;
+    margin: 0;
+    font-size: 17px;
+    line-height: 1.47;
+    letter-spacing: -0.374px;
+    color: var(--neutral-500);
+}
+
+/* Empty state — icon/heading/copy layered on top of unified.css's base .empty-box box */
+.empty-box svg {
+    color: var(--primary);
+}
+
+.empty-box h3 {
+    margin: 0;
+    font-size: 22px;
+    font-weight: 700;
+    color: var(--neutral-900);
+}
+
+.empty-box p {
+    margin: 0;
+    font-size: 15px;
+    line-height: 1.7;
+    color: var(--neutral-500);
+}
+
+/* ==========================================================
+   Inquiry List / Card
+========================================================== */
+
+.admin-inquiry-page .inquiry-list {
+    display: flex;
+    flex-direction: column;
+    gap: 18px;
+}
+
+.admin-inquiry-page .inquiry-card {
+    display: flex;
+    align-items: center;
+    gap: 20px;
+    padding: 20px;
+    background: var(--neutral-white);
+    border: 1px solid var(--card-border);
+    border-radius: var(--radius-xl);
+    cursor: pointer;
+    transition: all 0.3s ease;
+    box-shadow: 0 2px 8px rgba(15, 23, 42, 0.04);
+}
+
+.admin-inquiry-page .inquiry-card:hover {
+    transform: translateY(-3px);
+    border-color: var(--neutral-200);
+    box-shadow: 0 12px 24px rgba(15, 23, 42, 0.08);
+}
+
+.admin-inquiry-page .inquiry-card:focus-visible {
+    outline: 3px solid rgba(99, 56, 245, 0.2);
+    outline-offset: 4px;
+}
+
+.admin-inquiry-page .inquiry-icon {
+    width: 120px;
+    height: 120px;
+    border-radius: 12px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    flex-shrink: 0;
+    background: var(--primary-100);
+    color: var(--primary);
+}
+
+.admin-inquiry-page .inquiry-content {
+    flex: 1;
+    min-width: 0;
+}
+
+.admin-inquiry-page .inquiry-title {
+    margin: 0 0 8px;
+    font-size: 18px;
+    font-weight: 700;
+    color: var(--neutral-900);
+    letter-spacing: -0.4px;
+    line-height: 1.2;
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+}
+
+/* ==========================================================
+   Scrollbar
+========================================================== */
+
+.admin-inquiry-page ::-webkit-scrollbar {
+    width: 8px;
+    height: 8px;
+}
+
+.admin-inquiry-page ::-webkit-scrollbar-thumb {
+    background: var(--neutral-300);
+    border-radius: var(--radius-full);
+}
+
+.admin-inquiry-page ::-webkit-scrollbar-thumb:hover {
+    background: var(--neutral-400);
+}
+
+/* ==========================================================
+   Responsive
+========================================================== */
+
+@media (max-width: 900px) {
+    .inquiry-header {
+        flex-direction: column;
+        align-items: flex-start;
+        gap: 20px;
+    }
+
+    .admin-inquiry-page .inquiry-card {
+        gap: 16px;
+        padding: 16px;
+    }
+
+    .admin-inquiry-page .inquiry-icon {
+        width: 96px;
+        height: 96px;
+    }
+}
+
+@media (max-width: 700px) {
+    .inquiry-container {
+        padding: 40px 16px 0;
+    }
+
+    .admin-inquiry-page .inquiry-card {
+        gap: 12px;
+        padding: 14px;
+    }
+
+    .admin-inquiry-page .inquiry-icon {
+        width: 84px;
+        height: 84px;
+        border-radius: var(--radius-md);
+    }
+
+    .admin-inquiry-page .inquiry-title {
+        font-size: 16px;
+    }
+}
+
+@media (max-width: 480px) {
+    .admin-inquiry-page .inquiry-card {
+        padding: 12px;
+        gap: 10px;
+    }
+
+    .admin-inquiry-page .inquiry-icon {
+        width: 68px;
+        height: 68px;
+    }
+
+    .admin-inquiry-page .inquiry-title {
+        font-size: 15px;
+    }
+}

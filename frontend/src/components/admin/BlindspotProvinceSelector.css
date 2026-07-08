@@ -1,0 +1,29 @@
+.blindspot-province-selector {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    margin-bottom: 16px;
+}
+
+.blindspot-province-label {
+    font-size: 14px;
+    font-weight: 600;
+    color: var(--text-secondary);
+}
+
+.blindspot-province-selector select {
+    flex: 1;
+    max-width: 220px;
+    padding: 8px 12px;
+    border-radius: var(--radius-full);
+    border: 1px solid var(--card-border);
+    font-size: 14px;
+    font-weight: 600;
+    background: var(--neutral-white);
+    color: var(--text-primary);
+    cursor: pointer;
+}
+
+.blindspot-province-selector select:hover {
+    border-color: var(--border-strong);
+}
