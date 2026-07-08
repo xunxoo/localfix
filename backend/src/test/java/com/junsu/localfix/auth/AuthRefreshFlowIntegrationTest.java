@@ -66,7 +66,8 @@ class AuthRefreshFlowIntegrationTest {
 
         assertThat(refreshCookie).isNotNull();
         assertThat(refreshCookie.isHttpOnly()).isTrue();
-        assertThat(refreshCookie.getPath()).isEqualTo("/auth");
+        // "/"로 둬야 배포 환경의 Nginx "/api" 프록시 프리픽스 하에서도 쿠키가 전송된다
+        assertThat(refreshCookie.getPath()).isEqualTo("/");
     }
 
     @Test

@@ -30,7 +30,11 @@ import java.time.Duration;
 public class AuthController {
 
     private static final String REFRESH_COOKIE_NAME = "refreshToken";
-    private static final String REFRESH_COOKIE_PATH = "/auth";
+    // 배포 환경에서는 Nginx가 "/api" 접두사를 벗기고 이 컨트롤러(루트 "/auth")로 프록시하므로,
+    // 브라우저 기준 실제 요청 경로는 "/api/auth/..."이다. Path를 "/auth"로 좁혀두면
+    // "/api/auth/refresh" 요청과 매칭되지 않아 쿠키가 아예 전송되지 않는다.
+    // 로컬 dev(프록시 없이 "/auth" 그대로 노출)와 배포 양쪽에서 다 동작하도록 "/"로 둔다.
+    private static final String REFRESH_COOKIE_PATH = "/";
 
     private final UserRepository userRepository;
     private final PasswordEncoder passwordEncoder;
