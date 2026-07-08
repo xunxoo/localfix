@@ -55,13 +55,13 @@
    히어로 상단 여백을 늘려 겹치지 않으면서도 하나의 배경으로 이어지도록 함 */
 @media (max-width: 700px) {
     .home .hero {
-        padding: 240px 20px 90px;
+        padding: 280px 20px 90px;
     }
 }
 
 @media (max-width: 480px) {
     .home .hero {
-        padding: 392px 20px 80px;
+        padding: 480px 20px 80px;
     }
 }
 
