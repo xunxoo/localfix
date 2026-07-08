@@ -151,6 +151,11 @@ function ReportCreatePage() {
 
                 console.log(err);
 
+                // 위치 권한 거부/HTTPS 아닌 환경 등으로 현재 위치를 못 가져와도
+                // 지도가 영영 안 뜨지 않도록 기본 좌표(서울시청)로 대체한다.
+                setLatitude(37.5665);
+                setLongitude(126.9780);
+
             }
 
         );
