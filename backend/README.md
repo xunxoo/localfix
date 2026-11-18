@@ -13,34 +13,29 @@ AI 기반 지역 문제 신고 서비스. 사진 한 장을 올리면 AI가 신�
 
 ## 아키텍처
 
-```
-                        인터넷
-                           │
-                           ▼
-                 ┌──────────────────┐
-                 │  EC2 (단일 인스턴스) │
-                 │ ┌──────────────┐ │
-   80/443 ──────▶│ │    Nginx     │ │
-                 │ │ (TLS 종료)    │ │
-                 │ └──────┬───────┘ │
-                 │        │ "/"      → React 빌드 정적 서빙
-                 │        │ "/api/*" → 127.0.0.1:8081 프록시
-                 │        ▼
-                 │ ┌──────────────┐        ┌───────────────┐   ┌───────────────┐
-                 │ │ Spring Boot   │───────▶│  Gemini API    │   │  Kakao API     │
-                 │ │ (Docker,      │        │ (이미지 분석 /  │   │ (주소 변환)     │
-                 │ │  127.0.0.1만) │        │  중복 판별)     │   │                │
-                 │ └──────┬───────┘        └───────────────┘   └───────────────┘
-                 │        │ (internal network, 포트 미노출)
-                 │        ▼
-                 │ ┌──────────────┐
-                 │ │ MySQL(Docker) │
-                 │ └──────────────┘
-                 └──────────────────┘
-                           │
-                           ▼
-                    S3 (이미지 저장,
-                    presigned URL로만 조회)
+```mermaid
+flowchart TB
+    User["사용자 (브라우저)"]
+
+    subgraph EC2["EC2 (단일 인스턴스)"]
+        Nginx["Nginx (80/443, TLS 종료)"]
+        React["React 빌드 정적 서빙"]
+        Spring["Spring Boot (Docker, 127.0.0.1:8081)"]
+        MySQL[("MySQL (Docker)")]
+    end
+
+    Gemini["Gemini API (이미지 분석 / 중복 판별)"]
+    Kakao["Kakao API (주소 변환)"]
+    S3[("S3 (이미지 저장)")]
+
+    User -->|"80/443"| Nginx
+    Nginx -->|"/"| React
+    Nginx -->|"/api/* 프록시"| Spring
+    Spring -->|"내부 네트워크 (포트 미노출)"| MySQL
+    Spring -->|"이미지 분석 / 중복 판별"| Gemini
+    Spring -->|"주소 변환"| Kakao
+    Spring -->|"이미지 업로드"| S3
+    User -.->|"presigned URL로만 조회"| S3
 ```
 
 - **프론트엔드**: React 19 + Vite, Kakao Map SDK로 지도/마커 렌더링, `src/api/*`가 백엔드 REST API 클라이언트 계층을 담당
@@ -52,20 +47,25 @@ AI 기반 지역 문제 신고 서비스. 사진 한 장을 올리면 AI가 신�
 
 ### 1) 이미지 분석 → 신고서 자동 작성
 
-```
-사용자                ReportCreatePage           GeminiController        GeminiService                Gemini API
-  │  사진 업로드              │                         │                       │                         │
-  │─────────────────────────▶│  POST /upload           │                       │                         │
-  │                          │────────────────────────▶│ (ImageController)     │                         │
-  │                          │◀──────────────────────── UUID 파일명            │                         │
-  │  "AI 분석" 클릭            │                         │                       │                         │
-  │─────────────────────────▶│  POST /ai/analyze        │                       │                         │
-  │                          │────────────────────────▶│                       │                         │
-  │                          │                         │──── analyzeImage() ──▶│                         │
-  │                          │                         │                       │── 이미지 Base64 + 프롬프트 ▶│
-  │                          │                         │                       │◀──── JSON 응답 ───────────│
-  │                          │                         │◀── AiResult(제목/카테고리/부서/위험도) ──│
-  │                          │◀── 자동 채워진 폼 ────────│                       │                         │
+```mermaid
+sequenceDiagram
+    participant U as 사용자
+    participant P as ReportCreatePage
+    participant I as ImageController
+    participant C as GeminiController
+    participant S as GeminiService
+    participant G as Gemini API
+
+    U->>P: 사진 업로드
+    P->>I: POST /upload
+    I-->>P: UUID 파일명
+    U->>P: "AI 분석" 클릭
+    P->>C: POST /ai/analyze
+    C->>S: analyzeImage()
+    S->>G: 이미지 Base64 + 프롬프트
+    G-->>S: JSON 응답
+    S-->>C: AiResult(제목/카테고리/부서/위험도)
+    C-->>P: 자동 채워진 폼
 ```
 
 ### 2) 반경 100m 멀티모달 중복 판별
