@@ -15,18 +15,18 @@ AI 기반 지역 문제 신고 서비스. 사진 한 장을 올리면 AI가 신�
 
 ```mermaid
 flowchart TB
-    User["사용자 (브라우저)"]
+    User["사용자<br/>브라우저"]
 
     subgraph EC2["EC2 (단일 인스턴스)"]
-        Nginx["Nginx (80/443, TLS 종료)"]
-        React["React 빌드 정적 서빙"]
-        Spring["Spring Boot (Docker, 127.0.0.1:8081)"]
-        MySQL[("MySQL (Docker)")]
+        Nginx["Nginx<br/>80/443 · TLS 종료"]
+        React["React 빌드<br/>정적 서빙"]
+        Spring["Spring Boot<br/>Docker · 127.0.0.1:8081"]
+        MySQL[("MySQL<br/>Docker")]
     end
 
-    Gemini["Gemini API (이미지 분석 / 중복 판별)"]
-    Kakao["Kakao API (주소 변환)"]
-    S3[("S3 (이미지 저장)")]
+    Gemini["Gemini API<br/>이미지 분석 · 중복 판별"]
+    Kakao["Kakao API<br/>주소 변환"]
+    S3[("S3<br/>이미지 저장")]
 
     User -->|"80/443"| Nginx
     Nginx -->|"/"| React
