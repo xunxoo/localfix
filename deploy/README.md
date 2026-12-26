@@ -1,4 +1,4 @@
-# EC2 배포 가이드
+# 배포
 
 서버 한 대에 `docker-compose.prod.yml`로 nginx(빌드한 프론트 포함), 백엔드, MySQL을 띄웁니다. 밖에서는 nginx(80, 443)만 접속됩니다.
 

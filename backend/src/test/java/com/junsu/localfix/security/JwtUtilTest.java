@@ -46,8 +46,11 @@ class JwtUtilTest {
     void 위조된_토큰은_검증에_실패한다() {
 
         String token = jwtUtil.generateToken("user1", "USER");
-        String tampered = token.substring(0, token.length() - 1)
-                + (token.endsWith("a") ? "b" : "a");
+        // 서명의 첫 글자를 바꾼다. 마지막 글자는 바꿔도 같은 서명으로 읽힐 때가 있다
+        int signature = token.lastIndexOf('.') + 1;
+        String tampered = token.substring(0, signature)
+                + (token.charAt(signature) == 'a' ? "b" : "a")
+                + token.substring(signature + 1);
 
         assertThat(jwtUtil.validateToken(tampered)).isFalse();
     }
