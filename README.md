@@ -1,6 +1,6 @@
 # LocalFix
 
-![CI](https://github.com/<owner>/<repo>/actions/workflows/ci.yml/badge.svg)
+![CI](https://github.com/xunxoo/localfix/actions/workflows/ci.yml/badge.svg)
 
 AI 기반 지역 문제 신고 서비스. 사진 한 장을 올리면 AI가 신고 제목·내용·카테고리·담당 부서·위험도를 자동으로 작성하고, 반경 100m 이내 기존 신고와 중복 여부까지 판별합니다.
 
@@ -18,9 +18,9 @@ flowchart TB
     User["사용자<br/>브라우저"]
 
     subgraph EC2["EC2 (단일 인스턴스)"]
-        Nginx["Nginx<br/>80/443 · TLS 종료"]
+        Nginx["Nginx<br/>Docker · 80/443 · TLS 종료"]
         React["React 빌드<br/>정적 서빙"]
-        Spring["Spring Boot<br/>Docker · 127.0.0.1:8081"]
+        Spring["Spring Boot<br/>Docker · 포트 미노출"]
         MySQL[("MySQL<br/>Docker")]
     end
 
@@ -85,7 +85,7 @@ sequenceDiagram
 | Rate limiting | Bucket4j + Caffeine (in-memory, 단일 인스턴스 전제) |
 | 이미지 저장소 | AWS S3 (prod) / 로컬 파일시스템 (dev), presigned URL 조회 |
 | AI 연동 | Google Gemini API (WebClient), 구조화 프롬프트 + JSON 파싱 |
-| 프론트엔드 | React 19, Vite, React Router 7, Kakao Maps SDK, react-hot-toast |
+| 프론트엔드 | React 19, Vite, React Router 7, Kakao Maps SDK |
 | 배포 | Docker / docker compose, Nginx (TLS 종료 + 리버스 프록시), GitHub Actions |
 | 문서화 | springdoc-openapi (Swagger UI, dev 전용 — prod는 차단) |
 | 테스트 | JUnit 5, Mockito, Spring MockMvc, H2 (테스트 전용 DB) |
@@ -100,21 +100,21 @@ sequenceDiagram
 ### 백엔드
 
 ```bash
-cd LocalFix-backend
-docker compose -f docker-compose.local.yml up -d   # MySQL만 (root/DB_PASSWORD)
+docker compose up -d   # MySQL만 (root/DB_PASSWORD, 기본값 changeme)
+cd backend
 cp src/main/resources/application-local.yaml.example src/main/resources/application-local.yaml
 # application-local.yaml에 DB 비밀번호, Gemini/Kakao 키, JWT secret, 관리자 가입 코드 입력
 ./gradlew bootRun
 ```
 
-기동 시 Flyway가 스키마(`src/main/resources/db/migration`)를 자동 적용한다 — 별도 DDL 실행 불필요.
+기동 시 Flyway가 스키마(`backend/src/main/resources/db/migration`)를 자동 적용한다 — 별도 DDL 실행 불필요.
 
 기본 포트는 `8081`. 서버가 뜨면 Swagger UI에서 전체 API를 확인할 수 있습니다: `http://localhost:8081/swagger-ui.html`
 
 ### 프론트엔드
 
 ```bash
-cd LocalFix-frontend
+cd frontend
 cp .env.example .env
 # .env에 카카오맵 JS 키, API base URL 입력
 npm install
@@ -125,16 +125,17 @@ npm run dev
 
 ### 환경변수
 
-**백엔드** (로컬은 `application-local.yaml`에, 배포는 `scripts/load-env.sh`가 SSM에서 받아 `.env`로 생성 — 둘 다 커밋 대상 아님)
+**백엔드** (로컬은 `application-local.yaml`에, 배포는 `.env.prod`에 넣는다. 둘 다 커밋 대상 아님. 배포에 필요한 값 전체는 [`.env.prod.example`](.env.prod.example) 참고)
 
 | 변수 | 설명 | 적용 범위 |
 |------|------|------|
 | `DB_PASSWORD` | MySQL 접속 비밀번호 | 공통 |
 | `GEMINI_API_KEY` | Google Gemini API 키 | 공통 |
+| `GEMINI_MODEL` | (선택) Gemini 모델, 기본 `gemini-3.5-flash-lite` | 공통 |
 | `KAKAO_REST_API_KEY` | Kakao 주소 변환(REST) API 키 | 공통 |
 | `JWT_SECRET` | JWT 서명 키 (`openssl rand -base64 64` 등으로 생성) | 공통 |
 | `ADMIN_SIGNUP_CODE` | 회원가입 시 관리자 권한을 부여하는 코드 | 공통 |
-| `CORS_ALLOWED_ORIGINS` | 허용할 프론트 오리진 (배포는 실제 서비스 도메인) | prod |
+| `CORS_ALLOWED_ORIGINS` | 허용할 프론트 오리진 (배포는 compose가 `https://DOMAIN`으로 넣는다) | prod |
 | `AWS_S3_BUCKET_NAME` | 이미지 업로드 S3 버킷 이름 | prod |
 | `AWS_REGION` | 기본값 `ap-northeast-2` | prod |
 | `BACKUP_S3_BUCKET_NAME` | `deploy/backup.sh`가 덤프를 올릴 백업 전용 버킷 (이미지 버킷과 분리) | 배포 스크립트 |
@@ -150,19 +151,27 @@ access token 만료(`jwt.expiration`, 30분)와 refresh token 만료(`jwt.refres
 
 ## 배포
 
-EC2 단일 인스턴스 + Docker + Nginx + S3 구성. 초기 세팅 절차(보안 그룹, IAM Role, SSM 파라미터, certbot, 백업)는 [`deploy/README.md`](deploy/README.md) 참고. CI는 push/PR마다 백엔드 테스트 + 프론트 빌드를 돌리고(`.github/workflows/ci.yml`), main 브랜치 푸시 시 SSM Send-Command로 배포합니다(`.github/workflows/deploy.yml`).
+서버 한 대에서 아래 명령 하나로 nginx(프론트 포함), 백엔드, MySQL을 띄웁니다. AWS 준비, 인증서, 백업은 [`deploy/README.md`](deploy/README.md) 참고.
+
+```bash
+cp .env.prod.example .env.prod   # 값을 채운다
+docker compose -f docker-compose.prod.yml --env-file .env.prod up -d --build
+```
+
+CI(`.github/workflows/ci.yml`)는 PR과 main 푸시마다 백엔드 테스트, 프론트 lint와 빌드, nginx 설정 검사를 돌립니다. 배포는 서버에서 직접 합니다.
 
 ## 테스트
 
 ```bash
-cd LocalFix-backend
+cd backend
 ./gradlew test
 ```
 
 - **단위 테스트**: `ReportService`(작성자 본인 검증, 상태 전이 규칙), `DuplicateService`(Gemini 응답 mock), `JwtUtil`(토큰 생성/검증/만료)
 - **웹 계층 테스트**: `ReportController` — 인증 자체가 없는 요청은 401, 인증은 됐지만 권한이 부족한 요청은 403(`SecurityConfig`의 `authenticationEntryPoint`/`accessDeniedHandler` 분리), 입력 검증 실패(400), 존재하지 않는 리소스 조회(404)를 실제 필터 체인으로 검증
 - **통합 테스트**: `AuthRefreshFlowIntegrationTest` — 실제 스프링 컨텍스트(H2)로 로그인→refresh rotation→구 토큰 재사용 차단→로그아웃 흐름 검증
-- **Rate limit 테스트**: `RateLimitFilterWebMvcTest` — 로그인 6연속 시도 6번째 429, AI 분석 4연속 호출 4번째 429
+- **Rate limit 테스트**: `RateLimitFilterWebMvcTest` — 로그인 6연속 시도 6번째 429(X-Forwarded-For를 꾸며도 같음), AI 분석 4연속 호출 4번째 429
+- **nginx 설정 검사**: `sh nginx/test.sh` — X-Forwarded-For 덮어쓰기, https 이동, 화면 새로고침 (Docker 필요)
 
 ## 설계 결정 / 트러블슈팅
 
@@ -179,9 +188,9 @@ cd LocalFix-backend
 ## 프로젝트 구조
 
 ```
-LocalFix-backend/    # Spring Boot 백엔드
+backend/             # Spring Boot 백엔드
   src/main/java/com/junsu/localfix/
-    ai/              # Gemini 연동 (Client / ResponseParser / PromptTemplate / ImageEncoder)
+    ai/              # Gemini 연동 (Client / ResponseParser / PromptTemplate / ImageEncoder / 하루 횟수 제한)
     auth/            # 회원가입 / 로그인 / refresh / logout
     report/          # 신고 CRUD, 이미지 업로드
     storage/         # StorageService (Local / S3)
@@ -193,15 +202,16 @@ LocalFix-backend/    # Spring Boot 백엔드
     common/          # 예외, 공통 응답 DTO, GlobalExceptionHandler
   src/main/resources/db/migration/   # Flyway 마이그레이션
   src/test/java/     # 단위 / 웹 계층 / 통합 테스트
-  deploy/            # Nginx 설정, DB 백업 스크립트, EC2 세팅 가이드
-  scripts/           # SSM → .env 생성 스크립트
-  .github/workflows/ # CI / 배포 파이프라인
-  Dockerfile, docker-compose.yml(배포용), docker-compose.local.yml(로컬 MySQL만)
 
-LocalFix-frontend/    # React 프론트엔드
-  src/api/            # 백엔드 REST API 클라이언트 계층
-  src/context/        # 인증 상태(AuthContext)
-  src/pages/          # 라우트별 페이지
-  src/components/     # 재사용 컴포넌트
-  src/hooks/          # 데이터 fetching / 지도 / AI 분석 / 이미지 URL 훅
+frontend/            # React 프론트엔드
+  src/api/           # 백엔드 REST API 클라이언트 계층
+  src/context/       # 인증 상태(AuthContext)
+  src/pages/         # 라우트별 페이지
+  src/components/    # 재사용 컴포넌트
+  src/hooks/         # 데이터 fetching / 이미지 URL 훅
+
+nginx/                    # 배포용 nginx 설정과 검사
+deploy/                   # 배포 문서, DB 백업 스크립트
+docker-compose.yml        # 로컬 개발용 MySQL
+docker-compose.prod.yml   # 배포용 (nginx, 백엔드, MySQL)
 ```
