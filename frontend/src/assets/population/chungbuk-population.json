@@ -1,0 +1,46 @@
+[
+    {
+        "name": "청주시",
+        "population": 859571
+    },
+    {
+        "name": "충주시",
+        "population": 205978
+    },
+    {
+        "name": "제천시",
+        "population": 128192
+    },
+    {
+        "name": "보은군",
+        "population": 31181
+    },
+    {
+        "name": "옥천군",
+        "population": 50547
+    },
+    {
+        "name": "영동군",
+        "population": 43011
+    },
+    {
+        "name": "증평군",
+        "population": 36741
+    },
+    {
+        "name": "진천군",
+        "population": 85569
+    },
+    {
+        "name": "괴산군",
+        "population": 37415
+    },
+    {
+        "name": "음성군",
+        "population": 95954
+    },
+    {
+        "name": "단양군",
+        "population": 26628
+    }
+]

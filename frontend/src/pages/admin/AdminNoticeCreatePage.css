@@ -1,0 +1,72 @@
+/* ================================
+   Notice Option
+   (form-section / section-label / input-field / textarea-field /
+   form-actions / btn-cancel / btn-submit / page-title 는 unified.css 소유)
+================================ */
+
+.notice-option-group {
+    display: flex;
+    flex-direction: column;
+    gap: 16px;
+}
+
+.notice-check {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    padding: 16px 18px;
+    border: 1.5px solid var(--border);
+    border-radius: var(--radius-lg);
+    background: var(--surface-tint);
+    transition: var(--transition);
+    cursor: pointer;
+}
+
+.notice-check:hover {
+    border-color: var(--primary);
+    background: var(--neutral-white);
+    box-shadow: 0 0 0 4px rgba(99, 56, 245, 0.08);
+}
+
+.notice-check input {
+    width: 18px;
+    height: 18px;
+    accent-color: var(--primary);
+    cursor: pointer;
+}
+
+.notice-check span {
+    font-size: 15px;
+    font-weight: 600;
+    color: var(--text-primary);
+}
+
+/* ======================================
+   Responsive
+====================================== */
+
+@media (max-width: 700px) {
+    .notice-option-group {
+        gap: 12px;
+    }
+
+    .notice-check {
+        padding: 14px 16px;
+    }
+}
+
+@media (max-width: 480px) {
+    .notice-check {
+        padding: 14px;
+        border-radius: var(--radius-md);
+    }
+
+    .notice-check span {
+        font-size: 14px;
+    }
+
+    .notice-check input {
+        width: 17px;
+        height: 17px;
+    }
+}

@@ -1,0 +1,74 @@
+/* ===========================
+   Statistics Section
+=========================== */
+
+.statistics {
+    width: 100%;
+    max-width: 1200px;
+    margin: 36px auto 50px;
+    padding: 0 24px;
+}
+
+/* ===========================
+   Grid
+=========================== */
+
+.statistics-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+    gap: 22px;
+}
+
+/* ===========================
+   Card
+=========================== */
+
+.statistics-card {
+    background: var(--neutral-white);
+    border: 1px solid var(--card-border);
+    border-radius: 18px;
+    padding: 30px 28px;
+    box-shadow: 0 4px 12px rgba(15, 23, 42, 0.04);
+    transition: transform 0.25s cubic-bezier(0.4, 0, 0.2, 1), box-shadow 0.25s cubic-bezier(0.4, 0, 0.2, 1), border-color 0.25s ease;
+    cursor: default;
+}
+
+.statistics-card:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 12px 24px rgba(15, 23, 42, 0.08);
+}
+
+/* ===========================
+   Text
+=========================== */
+
+.statistics-label {
+    font-size: 13px;
+    font-weight: 700;
+    letter-spacing: 0.4px;
+    text-transform: uppercase;
+    color: var(--neutral-500);
+}
+
+.statistics-value {
+    margin-top: 12px;
+    font-size: 42px;
+    font-weight: 600;
+    letter-spacing: -0.3px;
+    line-height: 1;
+    color: var(--primary);
+}
+
+/* ===========================
+   Responsive
+=========================== */
+
+@media (max-width: 700px) {
+    .statistics-card {
+        padding: 24px 22px;
+    }
+
+    .statistics-value {
+        font-size: 36px;
+    }
+}

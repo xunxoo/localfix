@@ -1,0 +1,92 @@
+.blindspot-card {
+    background: var(--neutral-white);
+    border: 1px solid var(--card-border);
+    border-radius: var(--radius-2xl);
+    box-shadow: var(--shadow-md);
+    padding: 20px 22px;
+}
+
+.blindspot-card + .blindspot-card {
+    margin-top: 16px;
+}
+
+.blindspot-card-title {
+    margin: 0 0 14px;
+    font-size: 15px;
+    font-weight: 700;
+    color: var(--text-primary);
+}
+
+.blindspot-selected-empty {
+    margin: 0;
+    font-size: 13px;
+    line-height: 1.6;
+    color: var(--text-secondary);
+}
+
+.blindspot-selected-header {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 10px;
+    margin-bottom: 16px;
+}
+
+.blindspot-selected-name {
+    font-size: 20px;
+    font-weight: 700;
+    color: var(--text-primary);
+}
+
+.blindspot-badge {
+    display: inline-flex;
+    align-items: center;
+    padding: 5px 12px;
+    border-radius: var(--radius-full);
+    font-size: 12px;
+    font-weight: 700;
+    white-space: nowrap;
+}
+
+.blindspot-badge.blindspot {
+    background: var(--blindspot-badge-bg);
+    color: var(--blindspot-badge-text);
+}
+
+.blindspot-badge.normal {
+    background: var(--neutral-100);
+    color: var(--neutral-600);
+}
+
+.blindspot-selected-stats {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 12px 16px;
+    margin: 0 0 14px;
+}
+
+.blindspot-stat dt {
+    margin: 0 0 2px;
+    font-size: 12px;
+    color: var(--text-secondary);
+}
+
+.blindspot-stat dd {
+    margin: 0;
+    font-size: 16px;
+    font-weight: 600;
+    color: var(--text-primary);
+}
+
+.blindspot-selected-status {
+    margin: 0;
+    padding-top: 14px;
+    border-top: 1px solid var(--card-border);
+    font-size: 13px;
+    line-height: 1.6;
+    color: var(--text-secondary);
+}
+
+.mono-figure {
+    font-variant-numeric: tabular-nums;
+}

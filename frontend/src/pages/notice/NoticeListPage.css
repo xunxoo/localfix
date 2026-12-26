@@ -1,0 +1,288 @@
+/* ==========================================================
+   NoticeListPage
+   공통 디자인 시스템(unified.css)에 없는, 이 페이지에서만 쓰는 스타일만 유지
+   (page-title / notice-subtitle의 폰트 스케일 / empty-box 기본 박스는
+   unified.css 소유 — 여기서는 이 페이지 고유 요소만 정의)
+========================================================== */
+
+/* min-height:100vh를 두면 콘텐츠가 짧을 때(예: 공지 5개만 보이는 상태)
+   배경이 뷰포트 전체 높이로 늘어나면서 푸터가 그만큼 아래로 밀려나
+   버튼-푸터 간격이 홈페이지보다 훨씬 커 보임 — 홈페이지(.home)처럼
+   높이를 콘텐츠에 맡긴다. body 배경색과 동일해서 시각적 차이는 없음. */
+.notice-page {
+    background: var(--neutral-50);
+    color: var(--neutral-900);
+}
+
+/* bottom padding을 0으로 둬야 Footer.css의 .footer { margin-top: 80px }와
+   마지막 자식의 여백이 상쇄(margin collapse)되어 홈페이지(.report-section,
+   여백을 padding이 아닌 margin으로 처리)와 동일하게 정확히 80px만 남는다.
+   padding으로 여백을 주면 Footer의 margin-top과 상쇄되지 않고 그대로
+   더해져 훨씬 멀어 보인다. */
+.notice-container {
+    max-width: 1200px;
+    margin: 0 auto;
+    padding: 60px 20px 0;
+}
+
+.notice-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-end;
+    gap: 24px;
+    margin-bottom: 40px;
+}
+
+.notice-subtitle {
+    padding-left: 0;
+    margin: 0;
+    font-size: 17px;
+    line-height: 1.47;
+    letter-spacing: -0.374px;
+    color: var(--neutral-500);
+}
+
+/* ==========================================================
+   Write Button
+========================================================== */
+
+.write-btn {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    height: 48px;
+    padding: 0 24px;
+    border: none;
+    border-radius: var(--radius-md);
+    background: var(--primary);
+    color: var(--neutral-white);
+    font-size: 15px;
+    font-weight: 700;
+    cursor: pointer;
+    transition: all 0.25s cubic-bezier(0.4, 0, 0.2, 1);
+    box-shadow: var(--shadow-primary);
+}
+
+.write-btn:hover {
+    background: var(--primary-dark);
+    transform: translateY(-2px);
+    box-shadow: var(--shadow-primary-hover);
+}
+
+.write-btn:active {
+    transform: translateY(0);
+}
+
+.write-btn:focus-visible {
+    outline: 3px solid rgba(99, 56, 245, 0.2);
+    outline-offset: 2px;
+}
+
+/* Empty state — icon/heading/copy layered on top of unified.css's base .empty-box box */
+.empty-box svg {
+    color: var(--primary);
+}
+
+.empty-box h3 {
+    margin: 0;
+    font-size: 22px;
+    font-weight: 700;
+    color: var(--neutral-900);
+}
+
+.empty-box p {
+    margin: 0;
+    font-size: 15px;
+    line-height: 1.7;
+    color: var(--neutral-500);
+}
+
+/* ==========================================================
+   Notice List / Card
+========================================================== */
+
+.notice-list {
+    display: flex;
+    flex-direction: column;
+    gap: 18px;
+}
+
+.notice-card {
+    display: flex;
+    align-items: center;
+    gap: 20px;
+    padding: 20px;
+    background: var(--neutral-white);
+    border: 1px solid var(--card-border);
+    border-radius: var(--radius-xl);
+    cursor: pointer;
+    transition: all 0.3s ease;
+    box-shadow: 0 2px 8px rgba(15, 23, 42, 0.04);
+}
+
+.notice-card:hover {
+    transform: translateY(-3px);
+    border-color: var(--neutral-200);
+    box-shadow: 0 12px 24px rgba(15, 23, 42, 0.08);
+}
+
+.notice-card:focus-visible {
+    outline: 3px solid rgba(99, 56, 245, 0.2);
+    outline-offset: 4px;
+}
+
+.notice-icon {
+    width: 120px;
+    height: 120px;
+    border-radius: 12px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    flex-shrink: 0;
+    background: var(--primary-100);
+    color: var(--primary);
+}
+
+.notice-info {
+    flex: 1;
+    min-width: 0;
+}
+
+.notice-title {
+    margin: 0 0 8px;
+    font-size: 18px;
+    font-weight: 700;
+    color: var(--neutral-900);
+    letter-spacing: -0.4px;
+    line-height: 1.4;
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+}
+
+.pin-badge {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    padding: 6px 13px;
+    border-radius: var(--radius-full);
+    background: var(--primary-100);
+    color: var(--primary-dark);
+    font-size: 12px;
+    font-weight: 700;
+    white-space: nowrap;
+    flex-shrink: 0;
+}
+
+.notice-preview {
+    margin: 0 0 6px;
+    color: var(--neutral-500);
+    font-size: 15px;
+    line-height: 1.8;
+    display: -webkit-box;
+    -webkit-line-clamp: 2;
+    -webkit-box-orient: vertical;
+    overflow: hidden;
+    word-break: break-word;
+}
+
+.notice-date {
+    margin: 0;
+    color: var(--neutral-400);
+    font-size: 13px;
+}
+
+/* ==========================================================
+   Scrollbar
+========================================================== */
+
+.notice-page ::-webkit-scrollbar {
+    width: 8px;
+    height: 8px;
+}
+
+.notice-page ::-webkit-scrollbar-thumb {
+    background: var(--neutral-300);
+    border-radius: var(--radius-full);
+}
+
+.notice-page ::-webkit-scrollbar-thumb:hover {
+    background: var(--neutral-400);
+}
+
+/* ==========================================================
+   Responsive
+========================================================== */
+
+@media (max-width: 900px) {
+    .notice-header {
+        flex-direction: column;
+        align-items: flex-start;
+        gap: 20px;
+    }
+
+    .write-btn {
+        width: 100%;
+        justify-content: center;
+    }
+
+    .notice-card {
+        gap: 16px;
+        padding: 16px;
+    }
+
+    .notice-icon {
+        width: 96px;
+        height: 96px;
+    }
+}
+
+@media (max-width: 700px) {
+    .notice-container {
+        padding: 40px 16px 0;
+    }
+
+    .notice-card {
+        gap: 12px;
+        padding: 14px;
+    }
+
+    .notice-icon {
+        width: 84px;
+        height: 84px;
+        border-radius: var(--radius-md);
+    }
+
+    .notice-title {
+        font-size: 16px;
+    }
+
+    .notice-preview {
+        font-size: 14px;
+    }
+}
+
+@media (max-width: 480px) {
+    .notice-card {
+        padding: 12px;
+        gap: 10px;
+    }
+
+    .notice-icon {
+        width: 68px;
+        height: 68px;
+    }
+
+    .notice-title {
+        font-size: 15px;
+    }
+
+    .notice-preview {
+        font-size: 13px;
+        -webkit-line-clamp: 3;
+    }
+
+    .notice-date {
+        font-size: 12px;
+    }
+}

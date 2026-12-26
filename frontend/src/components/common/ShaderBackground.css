@@ -1,0 +1,10 @@
+/* element+class 선택자로 명시도를 높여, 이 컴포넌트를 담는 페이지의
+   ".container > *" 류 규칙이 로드 순서상 나중에 와도 position이 덮어써지지 않게 함 */
+canvas.shader-background {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    display: block;
+    pointer-events: none;
+}

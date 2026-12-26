@@ -1,0 +1,126 @@
+/* ===========================
+   Footer — 다크 인디고, 로그인/홈 히어로와 동일 톤
+=========================== */
+
+.footer {
+    margin-top: 80px;
+    background: #1C1250;
+    color: #fff;
+}
+
+.footer-container {
+    max-width: 1200px;
+    margin: 0 auto;
+    padding: 56px 24px 32px;
+    display: grid;
+    grid-template-columns: 1.4fr 1fr 1fr;
+    gap: 32px;
+}
+
+/* ===========================
+   Brand
+=========================== */
+
+.footer-brand-mark {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    margin-bottom: 14px;
+}
+
+.footer-mark-icon {
+    width: 28px;
+    height: 28px;
+    border-radius: 8px;
+    flex-shrink: 0;
+}
+
+.footer-brand-name {
+    font-size: 16px;
+    font-weight: 700;
+}
+
+.footer-brand-desc {
+    margin: 0;
+    font-size: 14px;
+    line-height: 1.7;
+    color: #9a94c4;
+    max-width: 260px;
+}
+
+/* ===========================
+   Link Columns
+=========================== */
+
+.footer-links {
+    display: flex;
+    flex-direction: column;
+}
+
+.footer-links-title {
+    font-size: 13px;
+    font-weight: 700;
+    color: #fff;
+    margin-bottom: 14px;
+}
+
+.footer-links a {
+    color: #9a94c4;
+    text-decoration: none;
+    font-size: 15px;
+    font-weight: 500;
+    line-height: 2.2;
+    letter-spacing: -0.2px;
+    transition: color 0.15s ease;
+}
+
+.footer-links a:hover {
+    color: #fff;
+}
+
+.footer-link-disabled {
+    color: #635d87;
+    font-size: 15px;
+    font-weight: 500;
+    line-height: 2.2;
+    letter-spacing: -0.2px;
+    cursor: default;
+}
+
+/* ===========================
+   Bottom Bar
+=========================== */
+
+.footer-bottom {
+    border-top: 1px solid rgba(255, 255, 255, 0.1);
+}
+
+.footer-bottom-inner {
+    max-width: 1200px;
+    margin: 0 auto;
+    padding: 20px 24px;
+    font-size: 13px;
+    color: #9a94c4;
+}
+
+/* ===========================
+   Responsive
+=========================== */
+
+@media (max-width: 700px) {
+    .footer-container {
+        grid-template-columns: 1fr 1fr;
+        padding: 44px 20px 24px;
+    }
+
+    .footer-brand {
+        grid-column: 1 / -1;
+    }
+}
+
+@media (max-width: 480px) {
+    .footer-container {
+        grid-template-columns: 1fr;
+        gap: 28px;
+    }
+}

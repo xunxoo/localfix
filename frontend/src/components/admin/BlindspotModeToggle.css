@@ -1,0 +1,36 @@
+.blindspot-toggle {
+    margin-bottom: 16px;
+}
+
+.blindspot-toggle-buttons {
+    display: flex;
+    gap: 8px;
+}
+
+.blindspot-toggle-btn {
+    padding: 8px 18px;
+    border: 1px solid var(--card-border);
+    border-radius: var(--radius-full);
+    background: var(--neutral-white);
+    color: var(--text-secondary);
+    font-size: 14px;
+    font-weight: 600;
+    cursor: pointer;
+    transition: var(--transition);
+}
+
+.blindspot-toggle-btn:hover {
+    border-color: var(--border-strong);
+}
+
+.blindspot-toggle-btn.active {
+    background: var(--toggle-active-color);
+    border-color: var(--toggle-active-color);
+    color: #fff;
+}
+
+.blindspot-toggle-description {
+    margin: 10px 0 0;
+    font-size: 13px;
+    color: var(--text-secondary);
+}

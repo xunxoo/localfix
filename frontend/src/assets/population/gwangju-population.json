@@ -1,0 +1,22 @@
+[
+    {
+        "name": "동구",
+        "population": 105200
+    },
+    {
+        "name": "서구",
+        "population": 274624
+    },
+    {
+        "name": "남구",
+        "population": 205647
+    },
+    {
+        "name": "북구",
+        "population": 416783
+    },
+    {
+        "name": "광산구",
+        "population": 383206
+    }
+]

@@ -1,0 +1,19 @@
+.blindspot-legend {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    margin-top: 12px;
+    padding: 0 4px;
+}
+
+.blindspot-legend-bar {
+    flex: 1;
+    height: 8px;
+    border-radius: var(--radius-full);
+}
+
+.blindspot-legend-label {
+    font-size: 12px;
+    color: var(--text-secondary);
+    white-space: nowrap;
+}

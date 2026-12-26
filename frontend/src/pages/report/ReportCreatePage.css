@@ -1,0 +1,70 @@
+/* =====================================================================
+   ReportCreatePage
+   공통 디자인 시스템(unified.css)에 없는, 이 페이지에서만 쓰는 스타일만 유지
+   (page-title / form-section / photo-upload / category-grid / input-field /
+   mock-map-area / urgency / ai-analysis-panel / admin-setting-row / form-actions
+   는 전부 unified.css 소유)
+   ===================================================================== */
+
+.map-button-row {
+    display: flex;
+    justify-content: flex-end;
+    margin-top: 12px;
+}
+
+.current-location-btn {
+    padding: 10px 18px;
+    border: none;
+    border-radius: var(--radius-md);
+    background: var(--primary);
+    color: var(--neutral-white);
+    font-size: 14px;
+    font-weight: 600;
+    cursor: pointer;
+    box-shadow: var(--shadow-primary);
+}
+
+.current-location-btn:hover {
+    background: var(--primary-dark);
+    transform: translateY(-2px);
+    box-shadow: var(--shadow-primary-hover);
+}
+
+.current-location-btn:active {
+    transform: translateY(0);
+}
+
+.place-search-row {
+    display: flex;
+    gap: 10px;
+    margin-bottom: 12px;
+}
+
+.place-search-input {
+    flex: 1;
+    padding: 12px 14px;
+    border: 1px solid var(--neutral-200);
+    border-radius: var(--radius-md);
+    font-size: 14px;
+}
+
+.place-search-btn {
+    border: none;
+    background: var(--primary);
+    color: var(--neutral-white);
+    padding: 0 18px;
+    border-radius: var(--radius-md);
+    cursor: pointer;
+    font-weight: 600;
+    box-shadow: var(--shadow-primary);
+}
+
+.place-search-btn:hover {
+    background: var(--primary-dark);
+    transform: translateY(-2px);
+    box-shadow: var(--shadow-primary-hover);
+}
+
+.place-search-btn:active {
+    transform: translateY(0);
+}

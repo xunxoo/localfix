@@ -1,0 +1,74 @@
+[
+    {
+        "name": "춘천시",
+        "population": 285027
+    },
+    {
+        "name": "원주시",
+        "population": 364811
+    },
+    {
+        "name": "강릉시",
+        "population": 205666
+    },
+    {
+        "name": "동해시",
+        "population": 85589
+    },
+    {
+        "name": "태백시",
+        "population": 36811
+    },
+    {
+        "name": "속초시",
+        "population": 78893
+    },
+    {
+        "name": "삼척시",
+        "population": 60294
+    },
+    {
+        "name": "홍천군",
+        "population": 65849
+    },
+    {
+        "name": "횡성군",
+        "population": 45575
+    },
+    {
+        "name": "영월군",
+        "population": 35714
+    },
+    {
+        "name": "평창군",
+        "population": 39897
+    },
+    {
+        "name": "정선군",
+        "population": 35128
+    },
+    {
+        "name": "철원군",
+        "population": 39711
+    },
+    {
+        "name": "화천군",
+        "population": 22579
+    },
+    {
+        "name": "양구군",
+        "population": 20372
+    },
+    {
+        "name": "인제군",
+        "population": 30771
+    },
+    {
+        "name": "고성군",
+        "population": 27204
+    },
+    {
+        "name": "양양군",
+        "population": 27326
+    }
+]
