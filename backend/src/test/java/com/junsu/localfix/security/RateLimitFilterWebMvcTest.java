@@ -1,5 +1,6 @@
 package com.junsu.localfix.security;
 
+import com.junsu.localfix.ai.AiDailyLimiter;
 import com.junsu.localfix.ai.DuplicateJudgement;
 import com.junsu.localfix.ai.DuplicateService;
 import com.junsu.localfix.ai.GeminiController;
@@ -27,7 +28,7 @@ import static org.springframework.test.web.servlet.result.MockMvcResultMatchers.
 // AI 분석 4연속 호출 시 4번째가 429. (60초 후 회복은 실제 시간 경과가 필요해
 // 자동화 테스트 대신 수동 curl로 확인 — RateLimitFilter의 refillIntervally 설정을 신뢰)
 @WebMvcTest(controllers = {AuthController.class, GeminiController.class})
-@Import({SecurityConfig.class, JwtFilter.class, JwtUtil.class, RateLimitFilter.class})
+@Import({SecurityConfig.class, JwtFilter.class, JwtUtil.class, RateLimitFilter.class, AiDailyLimiter.class})
 class RateLimitFilterWebMvcTest {
 
     @Autowired
@@ -71,6 +72,22 @@ class RateLimitFilterWebMvcTest {
                 .andReturn();
 
         assertThat(sixth.getResponse().getHeader("Retry-After")).isNotNull();
+    }
+
+    // nginx가 덮어쓰지 않고 덧붙이는 설정으로 바뀌더라도, 사용자가 꾸민 앞쪽 값에 속지 않아야 한다
+    @Test
+    void X_Forwarded_For를_매번_다르게_꾸며도_로그인_제한을_피할_수_없다() throws Exception {
+
+        given(userRepository.findByLoginId("no-such-user")).willReturn(java.util.Optional.empty());
+
+        for (int i = 1; i <= 6; i++) {
+
+            mockMvc.perform(post("/auth/login")
+                            .header("X-Forwarded-For", "1.2.3." + i + ", 203.0.113.20")
+                            .contentType("application/json")
+                            .content(LOGIN_BODY))
+                    .andExpect(status().is(i <= 5 ? 401 : 429));
+        }
     }
 
     @Test

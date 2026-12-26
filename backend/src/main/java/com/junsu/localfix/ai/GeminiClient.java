@@ -16,7 +16,6 @@ import java.util.Map;
 public class GeminiClient {
 
     private static final Duration TIMEOUT = Duration.ofSeconds(30);
-    private static final String MODEL_PATH = "/models/gemini-2.5-flash:generateContent";
 
     private final WebClient geminiWebClient;
 
@@ -25,6 +24,9 @@ public class GeminiClient {
 
     @Value("${gemini.base-url}")
     private String baseUrl;
+
+    @Value("${gemini.model}")
+    private String model;
 
     public GeminiClient(WebClient geminiWebClient) {
         this.geminiWebClient = geminiWebClient;
@@ -36,16 +38,16 @@ public class GeminiClient {
 
         // 진단용 로그: 실제로 Gemini에 호출이 나가는지, 어떤 모델/엔드포인트로 나가는지 확인용
         log.info(
-                "[Gemini 호출 시작] model=gemini-2.5-flash, endpoint={}{}, apiKeyLength={}",
-                baseUrl, MODEL_PATH, apiKey == null ? 0 : apiKey.length()
+                "[Gemini 호출 시작] model={}, baseUrl={}, apiKeyLength={}",
+                model, baseUrl, apiKey == null ? 0 : apiKey.length()
         );
 
         try {
 
             String response = geminiWebClient.post()
                     .uri(uriBuilder -> uriBuilder
-                            .path(MODEL_PATH)
-                            .build())
+                            .path("/models/{model}:generateContent")
+                            .build(model))
                     .header("x-goog-api-key", apiKey)
                     .bodyValue(requestBody)
                     .retrieve()
@@ -70,7 +72,8 @@ public class GeminiClient {
                     e
             );
 
-            throw new AiAnalysisException("Gemini API 호출 중 오류가 발생했습니다: " + e.getMessage());
+            // 자세한 원인은 위 기록에만 남긴다
+            throw new AiAnalysisException();
         }
 
     }

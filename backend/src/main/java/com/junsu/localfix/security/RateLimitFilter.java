@@ -129,8 +129,9 @@ public class RateLimitFilter extends OncePerRequestFilter {
 
         String forwardedFor = request.getHeader("X-Forwarded-For");
 
+        // 맨 뒤 값이 우리 nginx가 적은 실제 접속 IP다. 앞쪽 값은 사용자가 꾸며 보낼 수 있다
         if (forwardedFor != null && !forwardedFor.isBlank()) {
-            return forwardedFor.split(",")[0].trim();
+            return forwardedFor.substring(forwardedFor.lastIndexOf(',') + 1).trim();
         }
 
         return request.getRemoteAddr();
