@@ -14,7 +14,6 @@ import java.awt.image.BufferedImage;
 import java.io.ByteArrayInputStream;
 import java.io.ByteArrayOutputStream;
 import java.io.IOException;
-import java.nio.charset.StandardCharsets;
 import java.util.Iterator;
 import java.util.List;
 import java.util.Locale;
@@ -67,17 +66,15 @@ public class ImageController {
         String fileName = UUID.randomUUID() + "." + extension;
 
         if ("webp".equals(extension)) {
-            // ImageIO는 webp 디코딩/인코딩을 기본 지원하지 않으므로 재인코딩 대신
-            // 매직 바이트(RIFF....WEBP)만 검증 후 원본을 그대로 저장한다.
-            // 이 경로는 EXIF(GPS) 제거가 적용되지 않으나, webp GPS EXIF 노출 위험은
-            // jpg/png 대비 낮은 우선순위로 판단해 별도 인코딩 의존성을 추가하지 않았다.
-            if (!isValidWebp(bytes)) {
+            byte[] stripped = WebpMetadata.strip(bytes);
+
+            if (stripped == null) {
                 throw new ResponseStatusException(
                         HttpStatus.BAD_REQUEST,
                         "손상되었거나 위장된 이미지 파일입니다."
                 );
             }
-            storageService.save(fileName, bytes, contentType);
+            storageService.save(fileName, stripped, contentType);
             return fileName;
         }
 
@@ -147,18 +144,6 @@ public class ImageController {
                 reader.dispose();
             }
         }
-    }
-
-    private boolean isValidWebp(byte[] bytes) {
-
-        if (bytes.length < 12) {
-            return false;
-        }
-
-        String riff = new String(bytes, 0, 4, StandardCharsets.US_ASCII);
-        String webp = new String(bytes, 8, 4, StandardCharsets.US_ASCII);
-
-        return "RIFF".equals(riff) && "WEBP".equals(webp);
     }
 
     private String extractExtension(String originalFilename) {

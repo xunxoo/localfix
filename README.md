@@ -177,7 +177,7 @@ cd backend
 
 - **AI 응답 실패를 조용히 삼키지 않는다**: 초기 구현은 Gemini 중복 판별 실패 시 그냥 "중복 아님"으로 넘어갔습니다. 지금은 `aiCheckSkipped` 플래그로 클라이언트/로그 양쪽에서 "AI가 실제로 판단한 것"과 "AI 호출이 실패해 기본값으로 넘어간 것"을 구분합니다.
 - **AI 판정은 참고용, 최종 검증은 서버가 한다**: Gemini가 "이 ID와 중복"이라고 응답해도 그 값을 그대로 신뢰하지 않습니다. `DuplicateService.judgeDuplicate`가 SQL로 미리 조회해둔 반경 100m 후보 목록 안에 AI가 지목한 ID가 실제로 있는지 대조한 뒤에만 중복으로 확정합니다 — 프롬프트 인젝션이나 모델 환각으로 임의 ID가 나와도 서버가 걸러냅니다.
-- **파일 업로드는 UUID로 재생성**: 원본 파일명을 그대로 저장하면 path traversal과 파일명 충돌 위험이 있어, 확장자·MIME 타입을 화이트리스트로 검증한 뒤 `UUID + 확장자`로만 저장합니다. 매직 바이트 검증 + 서버 측 재인코딩으로 위장 파일을 걸러내고 EXIF(GPS) 메타데이터도 함께 제거합니다.
+- **파일 업로드는 UUID로 재생성**: 원본 파일명을 그대로 저장하면 path traversal과 파일명 충돌 위험이 있어, 확장자·MIME 타입을 화이트리스트로 검증한 뒤 `UUID + 확장자`로만 저장합니다. 매직 바이트 검증 + 서버 측 재인코딩으로 위장 파일을 걸러내고 EXIF(GPS) 메타데이터도 함께 제거합니다. WebP는 재인코딩 대신 사진에 필요한 부분만 남겨 EXIF와 XMP를 지웁니다.
 - **이미지는 S3 + presigned URL, 직접 공개 경로 없음**: 예전에는 `/uploads/**`를 인증 없이 공개해 `<img>` 태그의 "Authorization 헤더를 못 보내는" 문제를 우회했습니다. 지금은 `GET /images/{fileName}/url`(인증 필요)이 10분짜리 단명 URL을 발급하고, 그 URL로만 실제 이미지에 접근합니다. 로컬 개발 환경은 실제 S3가 없으므로 JWT 기반 단명 토큰을 발급해 같은 흐름을 흉내냅니다(`StorageService` 인터페이스로 로컬/S3 구현체 분리).
 - **JWT를 access(헤더) + refresh(httpOnly 쿠키)로 이원화**: 기존에는 만료 1시간짜리 access token 하나만 localStorage에 저장했는데, XSS가 한 번 터지면 토큰이 통째로 탈취되는 구조였습니다. 지금은 access token(30분)을 메모리에만 두고, refresh token(7일)은 httpOnly+Secure+SameSite=Strict 쿠키로만 오가며 DB에는 SHA-256 해시만 저장하고 매 refresh마다 rotation합니다. 탈취 가능한 대상을 "단명 메모리 토큰"으로 좁히는 게 목적이라 CSRF 방어(SameSite=Strict, 상태변경 API는 헤더 인증 유지)와 트레이드오프를 함께 고려했습니다.
 - **Rate limit은 Redis 없이 in-memory**: 로그인 브루트포스와 Gemini 비용 남용을 막기 위한 것이지, 여러 인스턴스가 상태를 공유해야 하는 요구사항이 아직 없습니다(EC2 단일 인스턴스 전제). Bucket4j + Caffeine으로 충분하고, 인스턴스를 늘리는 시점에 분산 스토어로 교체하면 됩니다.
