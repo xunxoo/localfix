@@ -29,7 +29,7 @@
 | 데이터베이스 | MySQL 8 |
 | AI | Gemini API |
 | 배포 | AWS EC2, AWS S3, Docker Compose, nginx, Let's Encrypt |
-| 테스트 | JUnit, Mockito, MockMvc, GitHub Actions |
+| 테스트 | JUnit, Mockito, Testcontainers, GitHub Actions |
 
 ## 구조
 
@@ -71,7 +71,8 @@ AI가 실패하거나 하루 횟수를 다 써도 "직접 작성하기"로 신�
 
 ## 테스트
 
-백엔드 테스트, 프론트엔드 검사와 빌드, nginx 설정 검사를 GitHub Actions가 PR마다 자동으로 돌립니다.
+- 테이블과 외래 키는 Testcontainers로 띄운 진짜 MySQL에서 확인합니다.
+- PR을 올리면 GitHub Actions가 백엔드 테스트, 프론트엔드 검사와 빌드, nginx 설정 검사를 자동으로 돌립니다.
 
 ## 아쉬운 점
 
@@ -81,4 +82,6 @@ AI가 실패하거나 하루 횟수를 다 써도 "직접 작성하기"로 신�
 
 ## 실행과 자세한 문서
 
-실행 방법, 환경변수, 설계 결정은 [개발 문서](docs/GUIDE.md), 서버에 올리는 방법은 [배포 문서](deploy/README.md)에 있습니다.
+- [실행과 테스트](docs/setup.md)
+- [DB와 API](docs/api.md)
+- [배포](deploy/README.md)
