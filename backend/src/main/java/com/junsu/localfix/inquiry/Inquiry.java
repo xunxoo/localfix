@@ -28,6 +28,7 @@ public class Inquiry {
     private String category;
 
     // 작성자(loginId)
+    @Column(nullable = false)
     private String writer;
 
     // 상태
