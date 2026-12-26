@@ -1,15 +1,16 @@
-name: CI
+name: Backend CI
 
 on:
   push:
     branches: [main]
   pull_request:
-  # deploy.yml이 배포 전 게이트로 재사용 호출 (uses: ./.github/workflows/ci.yml)
-  workflow_call:
 
 jobs:
   backend-test:
     runs-on: ubuntu-latest
+    defaults:
+      run:
+        working-directory: backend
 
     steps:
       - uses: actions/checkout@v4
@@ -38,4 +39,4 @@ jobs:
         uses: actions/upload-artifact@v4
         with:
           name: test-report
-          path: build/reports/tests/test
+          path: backend/build/reports/tests/test
