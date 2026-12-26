@@ -59,6 +59,7 @@ public class Report {
     private ReportStatus status;
 
     // 작성자
+    @Column(nullable = false)
     private String writer;
 
     @CreationTimestamp

@@ -134,6 +134,7 @@ cd backend
 - **단위 테스트**: `ReportService`(작성자 본인 검증, 상태 전이 규칙), `DuplicateService`(Gemini 응답 mock), `JwtUtil`(토큰 생성/검증/만료)
 - **웹 계층 테스트**: `ReportController` — 인증 자체가 없는 요청은 401, 인증은 됐지만 권한이 부족한 요청은 403(`SecurityConfig`의 `authenticationEntryPoint`/`accessDeniedHandler` 분리), 입력 검증 실패(400), 존재하지 않는 리소스 조회(404)를 실제 필터 체인으로 검증
 - **통합 테스트**: `AuthRefreshFlowIntegrationTest` — 실제 스프링 컨텍스트(H2)로 로그인→refresh rotation→구 토큰 재사용 차단→로그아웃 흐름 검증
+- **MySQL 마이그레이션 테스트**: `MySqlMigrationIntegrationTest` — Testcontainers로 띄운 MySQL 8.0의 빈 DB에 V1~V3를 적용하고, 외래 키와 가입→로그인→신고 등록을 검증 (Docker 필요)
 - **Rate limit 테스트**: `RateLimitFilterWebMvcTest` — 로그인 6연속 시도 6번째 429(X-Forwarded-For를 꾸며도 같음), AI 분석 4연속 호출 4번째 429
 - **nginx 설정 검사**: `sh nginx/test.sh` — X-Forwarded-For 덮어쓰기, https 이동, 화면 새로고침 (Docker 필요)
 

@@ -19,7 +19,7 @@ jobs:
           distribution: temurin
           java-version: 21
       - uses: gradle/actions/setup-gradle@v4
-      # 테스트는 메모리 DB(H2)를 쓰므로 MySQL이 필요 없다
+      # 대부분 메모리 DB(H2)를 쓰고, 마이그레이션 테스트만 Docker로 MySQL 8.0을 직접 띄운다
       - run: ./gradlew test
 
   frontend:
