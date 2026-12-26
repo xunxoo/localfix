@@ -8,9 +8,9 @@ import defaultProfile from "../../assets/default-profile.png";
 import { FileText, Calendar, Clock3, CheckCircle2 } from "lucide-react";
 
 import { getReports } from "../../api/reports";
-import { getInquiries } from "../../api/inquiries";
 import { getMyInfo } from "../../api/users";
 import { useAuth } from "../../context/AuthContext";
+import { toast } from "../../utils/toast";
 
 function AdminMyPage() {
 
@@ -19,19 +19,17 @@ function AdminMyPage() {
 
     // 기존 상태 유지
     const [reports, setReports] = useState([]);
-    const [inquiries, setInquiries] = useState([]);
     const [user, setUser] = useState(null);
 
     useEffect(() => {
 
         if (role !== "ADMIN") {
-            alert("관리자만 접근 가능합니다.");
+            toast("관리자만 접근 가능합니다.");
             navigate("/");
             return;
         }
 
         loadReports();
-        loadInquiries();
 
         getMyInfo()
             .then(res => {
@@ -54,22 +52,8 @@ function AdminMyPage() {
         setReports(data);
     };
 
-    const loadInquiries = async () => {
-
-        const response = await getInquiries();
-
-        const data = await response.json();
-
-        setInquiries(data);
-
-    };
-
-    // 기존 변수들 (화면엔 안 그리지만 로직 유지를 위해 남겨둠)
-    const receivedCount = reports.filter(r => r.status === "접수").length;
     const processingCount = reports.filter(r => r.status === "처리중").length;
     const completedCount = reports.filter(r => r.status === "처리완료").length;
-    const waitingInquiryCount = inquiries.filter(i => i.status === "대기").length;
-    const answeredInquiryCount = inquiries.filter(i => i.status === "답변완료").length;
 
     // 프로필 옆 요약 카드용 지표
     const totalReportCount = reports.length;

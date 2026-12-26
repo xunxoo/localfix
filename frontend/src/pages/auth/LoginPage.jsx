@@ -1,10 +1,12 @@
 import { useEffect, useState } from "react";
 import { Link, useNavigate } from "react-router-dom";
 import { login as loginRequest } from "../../api/auth";
+import { readErrorMessage } from "../../api/client";
 import { useAuth } from "../../context/AuthContext";
 import ShaderBackground from "../../components/common/ShaderBackground";
 import LogoMark from "../../components/common/LogoMark";
 import "./LoginPage.css";
+import { toast } from "../../utils/toast";
 
 function LoginPage() {
 
@@ -27,12 +29,12 @@ function LoginPage() {
     const login = async () => {
 
         if (!loginId.trim()) {
-            alert("아이디를 입력해주세요.");
+            toast("아이디를 입력해주세요.");
             return;
         }
 
         if (!password.trim()) {
-            alert("비밀번호를 입력해주세요.");
+            toast("비밀번호를 입력해주세요.");
             return;
         }
 
@@ -46,25 +48,22 @@ function LoginPage() {
             });
 
             if (!response.ok) {
-                const error = await response.text();
-                alert(error);
+                toast(await readErrorMessage(response, "로그인에 실패했습니다."));
                 return;
             }
 
             const result = await response.json();
 
-            console.log("로그인 응답", result);
-
             setAuthSession(result);
 
-            alert("로그인 성공");
+            toast("로그인 성공");
 
             navigate("/");
 
         } catch (e) {
 
             console.error(e);
-            alert("서버 연결에 실패했습니다.");
+            toast("서버 연결에 실패했습니다.");
 
         } finally {
 

@@ -16,6 +16,7 @@ import {
 } from "lucide-react";
 import { getNotice, deleteNotice as deleteNoticeRequest } from "../../api/notices";
 import { useAuth } from "../../context/AuthContext";
+import { toast } from "../../utils/toast";
 
 function NoticeDetailPage() {
 
@@ -49,7 +50,7 @@ function NoticeDetailPage() {
 
                 console.error(error);
 
-                alert("공지를 불러오지 못했습니다.");
+                toast("공지를 불러오지 못했습니다.");
 
                 navigate("/notices");
 
@@ -73,13 +74,13 @@ function NoticeDetailPage() {
                 throw new Error();
             }
 
-            alert("삭제되었습니다.");
+            toast("삭제되었습니다.");
 
             navigate("/notices");
 
         } catch {
 
-            alert("삭제에 실패했습니다.");
+            toast("삭제에 실패했습니다.");
 
         }
 

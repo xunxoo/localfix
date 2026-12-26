@@ -25,6 +25,7 @@ import {
     Trash2,
     RefreshCw
 } from "lucide-react";
+import { toast } from "../../utils/toast";
 
 const REPORT_STATUSES = ["접수", "처리중", "처리완료"];
 
@@ -62,7 +63,7 @@ function ReportDetailPage() {
 
             if (!response.ok) {
 
-                alert(`상태 변경 실패 (${response.status})`);
+                toast(`상태 변경 실패 (${response.status})`);
 
                 return;
 
@@ -70,13 +71,13 @@ function ReportDetailPage() {
 
             setReport({ ...report, status: statusInput });
 
-            alert("상태가 변경되었습니다.");
+            toast("상태가 변경되었습니다.");
 
         } catch (e) {
 
             console.error(e);
 
-            alert("상태 변경 중 오류가 발생했습니다.");
+            toast("상태 변경 중 오류가 발생했습니다.");
 
         } finally {
 
@@ -126,13 +127,13 @@ function ReportDetailPage() {
 
             if (!response.ok) {
 
-                alert(`삭제 실패 (${response.status})`);
+                toast(`삭제 실패 (${response.status})`);
 
                 return;
 
             }
 
-            alert("삭제되었습니다.");
+            toast("삭제되었습니다.");
 
             navigate("/user/profile");
 
@@ -140,7 +141,7 @@ function ReportDetailPage() {
 
             console.error(e);
 
-            alert("삭제 중 오류가 발생했습니다.");
+            toast("삭제 중 오류가 발생했습니다.");
 
         }
 
@@ -161,6 +162,10 @@ function ReportDetailPage() {
                 <header className="detail-header">
                     <span className="detail-eyebrow">신고 상세</span>
                     <h1 className="detail-title">{report.title}</h1>
+                    <div className="report-badges">
+                        <span className={`status-badge ${report.status}`}>{report.status}</span>
+                        <span className="score-badge">위험도 {report.scoreLabel}</span>
+                    </div>
                     <p className="detail-date">
                         <CalendarDays size={15} />
                         {report.createdAt?.replace("T", " ").substring(0, 16) || "-"}

@@ -1,10 +1,12 @@
 import { useEffect, useState } from "react";
 import { Link, useNavigate } from "react-router-dom";
 import { register as registerRequest } from "../../api/auth";
+import { readErrorMessage } from "../../api/client";
 import { useAuth } from "../../context/AuthContext";
 import ShaderBackground from "../../components/common/ShaderBackground";
 import LogoMark from "../../components/common/LogoMark";
 import "./LoginPage.css";
+import { toast } from "../../utils/toast";
 
 function RegisterPage() {
 
@@ -32,26 +34,26 @@ function RegisterPage() {
         const idRegex = /^[a-z0-9]{4,20}$/;
 
         if (!idRegex.test(loginId)) {
-            alert("아이디는 영어 소문자와 숫자만 사용 가능합니다. (4-20자)");
+            toast("아이디는 영어 소문자와 숫자만 사용 가능합니다. (4-20자)");
             return;
         }
 
         const passwordRegex = /^(?=.*[A-Z])(?=.*[a-z])(?=.*\d).{8,20}$/;
 
         if (!passwordRegex.test(password)) {
-            alert("비밀번호는 대문자, 소문자, 숫자를 포함해야 합니다. (8-20자)");
+            toast("비밀번호는 대문자, 소문자, 숫자를 포함해야 합니다. (8-20자)");
             return;
         }
 
         const nameRegex = /^[가-힣]{2,10}$/;
 
         if (!nameRegex.test(name)) {
-            alert("이름은 한글만 입력 가능합니다. (2-10자)");
+            toast("이름은 한글만 입력 가능합니다. (2-10자)");
             return;
         }
 
         if (!email.includes("@")) {
-            alert("올바른 이메일을 입력해주세요.");
+            toast("올바른 이메일을 입력해주세요.");
             return;
         }
 
@@ -66,17 +68,16 @@ function RegisterPage() {
                 adminCode
             });
 
-            const result = await response.text();
-            alert(result);
-
-            if (result === "회원가입 성공") {
+            if (response.ok) {
+                toast("회원가입 성공");
                 navigate("/login");
             } else {
+                toast(await readErrorMessage(response, "회원가입에 실패했습니다."));
                 setIsLoading(false);
             }
         } catch (e) {
             console.error(e);
-            alert("서버 연결에 실패했습니다.");
+            toast("서버 연결에 실패했습니다.");
             setIsLoading(false);
         }
     };

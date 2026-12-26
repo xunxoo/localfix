@@ -8,6 +8,7 @@ import "./AdminInquiryPage.css";
 import { HelpCircle, MessageSquare } from "lucide-react";
 import { getInquiries } from "../../api/inquiries";
 import { useAuth } from "../../context/AuthContext";
+import { toast } from "../../utils/toast";
 
 function AdminInquiryPage() {
     const navigate = useNavigate();
@@ -44,7 +45,7 @@ function AdminInquiryPage() {
             const data = await response.json();
             setInquiries(data);
         } catch {
-            alert("문의 목록을 불러오지 못했습니다.");
+            toast("문의 목록을 불러오지 못했습니다.");
         }
     };
 

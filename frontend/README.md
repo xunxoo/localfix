@@ -1,8 +1,6 @@
 # LocalFix Frontend
 
-![CI](https://github.com/<owner>/<repo>/actions/workflows/ci.yml/badge.svg)
-
-AI 기반 지역 문제 신고 서비스의 React 프론트엔드입니다. 프로젝트 전체 소개, 아키텍처, 실행 방법, 환경변수는 백엔드 저장소의 루트 문서를 참고하세요: [`../LocalFix-backend/README.md`](../LocalFix-backend/README.md)
+AI 기반 지역 문제 신고 서비스의 React 프론트엔드입니다. 프로젝트 전체 소개, 아키텍처, 실행 방법, 환경변수는 저장소 맨 위 문서를 참고하세요: [`../README.md`](../README.md)
 
 ## 빠른 시작
 

@@ -7,6 +7,7 @@ import Footer from "../../components/layout/Footer";
 import "./AdminNoticeCreatePage.css";
 import { createNotice as createNoticeRequest } from "../../api/notices";
 import { useAuth } from "../../context/AuthContext";
+import { toast } from "../../utils/toast";
 
 function AdminNoticeCreatePage() {
 
@@ -20,22 +21,18 @@ function AdminNoticeCreatePage() {
     const [popup, setPopup] = useState(false);
 
     if (role !== "ADMIN") {
-
-        alert("관리자만 접근 가능합니다.");
-        navigate("/");
-
         return null;
     }
 
     const createNotice = async () => {
 
         if (!title.trim()) {
-            alert("제목을 입력해주세요.");
+            toast("제목을 입력해주세요.");
             return;
         }
 
         if (!content.trim()) {
-            alert("내용을 입력해주세요.");
+            toast("내용을 입력해주세요.");
             return;
         }
 
@@ -48,12 +45,12 @@ function AdminNoticeCreatePage() {
 
         if (response.ok) {
 
-            alert("공지가 등록되었습니다.");
+            toast("공지가 등록되었습니다.");
             navigate("/notices");
 
         } else if (response.status === 401) {
 
-            alert("인증 세션이 만료되었습니다. 다시 로그인해주세요.");
+            toast("인증 세션이 만료되었습니다. 다시 로그인해주세요.");
 
             logout();
 
@@ -61,7 +58,7 @@ function AdminNoticeCreatePage() {
 
         } else {
 
-            alert("등록 실패");
+            toast("등록 실패");
 
         }
 

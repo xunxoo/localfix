@@ -11,6 +11,7 @@ import { FileText } from "lucide-react";
 import { getReports } from "../../api/reports";
 import ReportImage from "../../components/common/ReportImage";
 import { useAuth } from "../../context/AuthContext";
+import { toast } from "../../utils/toast";
 
 function AdminReportsPage() {
 
@@ -53,7 +54,7 @@ function AdminReportsPage() {
 
         } catch {
 
-            alert("신고 목록을 불러오지 못했습니다.");
+            toast("신고 목록을 불러오지 못했습니다.");
 
         }
 

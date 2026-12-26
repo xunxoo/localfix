@@ -13,13 +13,13 @@ function formatValue(region, mode) {
 
 }
 
-function BlindspotRegionRankingCard({ regions, mode, selectedRegionKey, onSelect }) {
+function BlindspotRegionRankingCard({ regions, emptyMessage, mode, selectedRegionKey, onSelect }) {
 
     if (!regions) {
         return (
             <div className="blindspot-card">
                 <h2 className="blindspot-card-title">순위</h2>
-                <p className="blindspot-selected-empty">데이터를 불러오는 중...</p>
+                <p className="blindspot-selected-empty">{emptyMessage}</p>
             </div>
         );
     }

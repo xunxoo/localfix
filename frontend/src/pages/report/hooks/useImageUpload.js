@@ -14,6 +14,7 @@ export function useImageUpload(initialImageUrl = "") {
         if (!selectedFile) return;
 
         setFile(selectedFile);
+        setUploadedImageUrl("");
 
     };
 

@@ -9,11 +9,11 @@ import "./NoticeListPage.css";
 import {
     Bell,
     Megaphone,
-    Plus,
-    ChevronRight
+    Plus
 } from "lucide-react";
 import { getNotices } from "../../api/notices";
 import { useAuth } from "../../context/AuthContext";
+import { toast } from "../../utils/toast";
 
 function NoticeListPage() {
 
@@ -40,7 +40,7 @@ function NoticeListPage() {
 
         } catch {
 
-            alert("공지를 불러오지 못했습니다.");
+            toast("공지를 불러오지 못했습니다.");
 
         }
 

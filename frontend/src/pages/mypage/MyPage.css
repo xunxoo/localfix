@@ -469,10 +469,6 @@
         font-size: 13px;
     }
 
-    .mypage .profile-summary {
-        grid-template-columns: 1fr;
-    }
-
     .mypage .mypage-tabs {
         overflow-x: auto;
         white-space: nowrap;

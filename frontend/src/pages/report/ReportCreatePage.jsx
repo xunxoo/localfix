@@ -4,6 +4,7 @@ import Navbar from "../../components/layout/Navbar";
 import "./ReportCreatePage.css";
 import Footer from "../../components/layout/Footer";
 import { getAddress } from "../../api/address";
+import { readErrorMessage } from "../../api/client";
 import {
     getReport,
     createReport as createReportRequest,
@@ -16,6 +17,7 @@ import CategorySelector from "./components/CategorySelector";
 import ImageUploader from "./components/ImageUploader";
 import LocationPicker from "./components/LocationPicker";
 import AiResultPanel from "./components/AiResultPanel";
+import { toast } from "../../utils/toast";
 
 function ReportCreatePage() {
 
@@ -52,6 +54,8 @@ function ReportCreatePage() {
     const [priority, setPriority] = useState("");
 
     const [aiAnalyzed, setAiAnalyzed] = useState(false);
+    const [aiFailed, setAiFailed] = useState(false);
+    const [isManual, setIsManual] = useState(false);
 
     const imageUpload = useImageUpload();
     const aiAnalysis = useAiAnalysis();
@@ -80,7 +84,7 @@ function ReportCreatePage() {
 
         if (!keyword.trim()) {
 
-            alert("검색어를 입력하세요.");
+            toast("검색어를 입력하세요.");
 
             return;
 
@@ -96,7 +100,7 @@ function ReportCreatePage() {
 
                 if (status !== window.kakao.maps.services.Status.OK) {
 
-                    alert("검색 결과가 없습니다.");
+                    toast("검색 결과가 없습니다.");
 
                     return;
 
@@ -210,13 +214,27 @@ function ReportCreatePage() {
     const handleAnalyze = async () => {
 
         if (!imageUpload.file) {
-            alert("먼저 사진을 선택해주세요.");
+            toast("먼저 사진을 선택해주세요.");
             return;
         }
 
+        let filename;
+
         try {
 
-            const filename = await imageUpload.upload();
+            filename = await imageUpload.upload();
+
+        } catch (e) {
+
+            console.error(e);
+
+            toast("사진을 올리지 못했습니다. 다시 시도해주세요.");
+
+            return;
+
+        }
+
+        try {
 
             const aiResult = await aiAnalysis.analyze({
                 imageUrl: filename,
@@ -242,14 +260,18 @@ function ReportCreatePage() {
             setDepartmentReason(aiResult.departmentReason);
 
             setAiAnalyzed(true);
+            setAiFailed(false);
+            setIsManual(false);
 
-            alert("AI 분석이 완료되었습니다.");
+            toast("AI 분석이 완료되었습니다.");
 
         } catch (e) {
 
-            console.log(e);
+            console.error(e);
 
-            alert("AI 분석에 실패했습니다.");
+            setAiFailed(true);
+
+            toast(e.message);
 
         }
 
@@ -271,7 +293,7 @@ function ReportCreatePage() {
 
             () => {
 
-                alert("현재 위치를 가져올 수 없습니다.");
+                toast("현재 위치를 가져올 수 없습니다.");
 
             }
 
@@ -282,17 +304,43 @@ function ReportCreatePage() {
        신고 등록 / 수정
     -------------------------------- */
 
+    const canSubmit = aiAnalyzed || isManual;
+
     const createReport = async () => {
 
-        if (!aiAnalyzed) {
-            alert("먼저 AI 분석을 완료해주세요.");
+        if (!canSubmit) {
+            toast("먼저 AI 분석을 완료해주세요.");
             return;
+        }
+
+        let imageUrl = imageUpload.uploadedImageUrl;
+
+        // 직접 작성하다가 사진을 바꾸면 새 사진은 아직 올라가지 않은 상태다
+        if (!imageUrl) {
+
+            try {
+
+                imageUrl = await imageUpload.upload();
+
+            } catch (e) {
+
+                console.error(e);
+
+                toast("사진을 올리지 못했습니다. 다시 시도해주세요.");
+
+                return;
+
+            }
+
         }
 
         if (!isEdit) {
 
             const proceed = await aiAnalysis.checkDuplicate({
+                title,
+                content,
                 category,
+                imageUrl,
                 latitude,
                 longitude
             });
@@ -309,7 +357,7 @@ function ReportCreatePage() {
             content,
             category,
 
-            imageUrl: imageUpload.uploadedImageUrl,
+            imageUrl,
 
             latitude,
             longitude,
@@ -329,15 +377,13 @@ function ReportCreatePage() {
 
         if (!res.ok) {
 
-            const err = await res.json().catch(() => null);
-
-            alert(err?.message || "신고 접수에 실패했습니다.");
+            toast(await readErrorMessage(res, "신고 접수에 실패했습니다."));
 
             return;
 
         }
 
-        alert(
+        toast(
             isEdit
                 ? "신고가 수정되었습니다."
                 : "신고 등록 완료"
@@ -376,6 +422,24 @@ function ReportCreatePage() {
                         onFileChange={handleFileChange}
                         onAnalyze={handleAnalyze}
                     />
+
+                    {aiFailed && !canSubmit && (
+
+                        <div className="manual-write-box">
+
+                            <p>AI 분석을 하지 못했어요. 내용을 직접 적어 신고할 수 있어요.</p>
+
+                            <button
+                                type="button"
+                                className="btn-secondary"
+                                onClick={() => setIsManual(true)}
+                            >
+                                직접 작성하기
+                            </button>
+
+                        </div>
+
+                    )}
 
                     <CategorySelector
                         category={category}
@@ -435,6 +499,7 @@ function ReportCreatePage() {
                     </div>
 
                     <AiResultPanel
+                        isManual={isManual}
                         department={department}
                         departmentReason={departmentReason}
                         scoreLabel={scoreLabel}
@@ -442,6 +507,7 @@ function ReportCreatePage() {
                         onScoreLabelChange={setScoreLabel}
                         onPriorityChange={setPriority}
                         onDepartmentChange={setDepartment}
+                        onDepartmentReasonChange={setDepartmentReason}
                     />
 
                 </div>
@@ -449,7 +515,7 @@ function ReportCreatePage() {
                 {/* 하단 버튼 */}
 
                 {
-                    !aiAnalyzed && (
+                    !canSubmit && (
 
                         <p className="hint-text">
                             사진을 올리고 AI 분석을 먼저 완료해주세요.
@@ -472,7 +538,7 @@ function ReportCreatePage() {
                         type="button"
                         className="btn-submit primary-btn"
                         onClick={createReport}
-                        disabled={aiAnalysis.isAnalyzing || !aiAnalyzed}
+                        disabled={aiAnalysis.isAnalyzing || !canSubmit}
                     >
                         {
                             isEdit

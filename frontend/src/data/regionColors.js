@@ -40,8 +40,6 @@ export const BLINDSPOT_SCALE = [
 ];
 
 // 범례 바에서 폴리곤과 정확히 같은 색을 쓰기 위한 hex 노출.
-export const DENSITY_LIGHT_HEX = DENSITY_SCALE[0];
-export const DENSITY_DARK_HEX = DENSITY_SCALE[DENSITY_SCALE.length - 1];
 export const BLINDSPOT_LIGHT_HEX = BLINDSPOT_SCALE[0];
 export const BLINDSPOT_DARK_HEX = BLINDSPOT_SCALE[BLINDSPOT_SCALE.length - 1];
 

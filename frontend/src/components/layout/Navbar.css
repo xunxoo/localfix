@@ -74,6 +74,15 @@
    Menu
 =========================== */
 
+.menu-toggle {
+    display: none;
+}
+
+/* 넓은 화면에서는 묶음이 없는 것처럼 메뉴와 오른쪽 영역이 한 줄에 놓인다 */
+.navbar-collapse {
+    display: contents;
+}
+
 .navbar-menu {
     display: flex;
     align-items: center;
@@ -255,65 +264,73 @@
     }
 }
 
+/* 휴대폰: 로고와 메뉴 버튼만 한 줄로 보이고, 누르면 아래로 펼쳐진다 */
 @media (max-width: 700px) {
     .navbar {
         position: relative;
     }
 
     .navbar-container {
-        flex-direction: column;
-        justify-content: center;
+        height: 64px;
+    }
+
+    .menu-toggle {
+        display: flex;
         align-items: center;
-        gap: 20px;
-        height: auto;
-        padding: 24px 20px;
+        justify-content: center;
+        width: 44px;
+        height: 44px;
+        margin-right: -10px;
+        border: none;
+        border-radius: var(--radius-md);
+        background: transparent;
+        color: #fff;
     }
 
-    .navbar-logo {
-        justify-content: center;
+    .menu-toggle:hover {
+        transform: none;
+    }
+
+    .menu-toggle:focus-visible {
+        outline: 3px solid var(--primary-light);
+    }
+
+    .navbar-collapse {
+        display: none;
+        position: absolute;
+        top: 100%;
+        left: 0;
+        right: 0;
+        padding: 8px 20px 20px;
+        background: #1C1250;
+        box-shadow: 0 12px 24px rgba(0, 0, 0, .25);
+    }
+
+    .navbar-collapse.open {
+        display: block;
     }
 
     .navbar-menu {
-        flex-wrap: wrap;
-        justify-content: center;
-    }
-
-    .navbar-right {
-        justify-content: center;
-        flex-wrap: wrap;
-    }
-}
-
-@media (max-width: 480px) {
-    .navbar-container {
-        padding: 18px;
-    }
-
-    .navbar-menu {
-        width: 100%;
         flex-direction: column;
-        gap: 10px;
+        align-items: stretch;
+        gap: 4px;
     }
 
-    .nav-item {
-        width: 100%;
-        justify-content: center;
-    }
-
+    .nav-item,
     .report-button {
-        width: 100%;
-        justify-content: center;
+        justify-content: flex-start;
+        padding: 12px 8px;
     }
 
     .navbar-right {
-        width: 100%;
-        justify-content: center;
+        margin-top: 12px;
+        padding-top: 16px;
+        border-top: 1px solid rgba(255, 255, 255, .12);
         gap: 12px;
     }
 
     .logout-btn {
-        width: 100%;
-        text-align: center;
+        margin-left: auto;
     }
 }
 

@@ -11,6 +11,7 @@ import {
     updateInquiry as updateInquiryRequest
 } from "../../api/inquiries";
 import { useAuth } from "../../context/AuthContext";
+import { toast } from "../../utils/toast";
 
 function InquiryCreatePage() {
 
@@ -56,7 +57,7 @@ function InquiryCreatePage() {
 
         if (!title || !content || !category) {
 
-            alert("모든 항목을 입력해주세요.");
+            toast("모든 항목을 입력해주세요.");
             return;
 
         }
@@ -69,7 +70,7 @@ function InquiryCreatePage() {
             await createInquiryRequest(payload);
         }
 
-        alert(
+        toast(
             isEdit
                 ? "문의가 수정되었습니다."
                 : "문의가 등록되었습니다."

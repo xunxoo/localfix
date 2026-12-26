@@ -68,3 +68,21 @@
 .place-search-btn:active {
     transform: translateY(0);
 }
+
+/* AI 분석이 안 될 때 직접 작성하기 */
+.manual-write-box {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    flex-wrap: wrap;
+    gap: 12px;
+    padding: 18px 20px;
+    border: 1px solid var(--primary-100);
+    border-radius: var(--radius-lg);
+    background: var(--primary-50);
+}
+
+.manual-write-box p {
+    font-size: 15px;
+    word-break: keep-all;
+}

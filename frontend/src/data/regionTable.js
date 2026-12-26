@@ -12,7 +12,7 @@ export function regionKeyOf(rawName) {
 }
 
 // population: [{ name, population }] — 선택된 도의 인구 데이터 (assets/population/<slug>-population.json)
-// reportCounts: { "지역명": 건수, ... } — 신고 집계 API 응답 또는 mock 폴백
+// reportCounts: { "지역명": 건수, ... } — 신고 집계 API 응답
 export function buildRegionTable(population, reportCounts) {
 
     const table = {};

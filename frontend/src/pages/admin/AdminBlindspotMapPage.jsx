@@ -23,7 +23,7 @@ function AdminBlindspotMapPage() {
     const { role } = useAuth();
 
     const [provinceSlug, setProvinceSlug] = useState(null);
-    const { regions, isLoading, error } = useRegionData(provinceSlug);
+    const { regions, isLoading, error, retry } = useRegionData(provinceSlug);
 
     const [mode, setMode] = useState(BLINDSPOT_MODE.DENSITY);
     const [selectedRegionKey, setSelectedRegionKey] = useState(null);
@@ -44,6 +44,11 @@ function AdminBlindspotMapPage() {
     if (role !== "ADMIN") {
         return null;
     }
+
+    // 표시할 지역 데이터가 없을 때 사이드 카드에 보여줄 안내
+    const emptyMessage = !provinceSlug
+        ? "지역을 선택해 주세요"
+        : error || "데이터를 불러오는 중...";
 
     return (
 
@@ -89,9 +94,16 @@ function AdminBlindspotMapPage() {
                             )}
 
                             {provinceSlug && !isLoading && error && (
-                                <p className="blindspot-data-status error">
+                                <div className="blindspot-data-status error">
                                     {error}
-                                </p>
+                                    <button
+                                        type="button"
+                                        className="blindspot-retry-btn"
+                                        onClick={retry}
+                                    >
+                                        다시 시도
+                                    </button>
+                                </div>
                             )}
 
                             <BlindspotMap
@@ -110,12 +122,14 @@ function AdminBlindspotMapPage() {
 
                             <BlindspotSelectedRegionCard
                                 regions={regions}
+                                emptyMessage={emptyMessage}
                                 selectedRegionKey={selectedRegionKey}
                                 mode={mode}
                             />
 
                             <BlindspotRegionRankingCard
                                 regions={regions}
+                                emptyMessage={emptyMessage}
                                 mode={mode}
                                 selectedRegionKey={selectedRegionKey}
                                 onSelect={setSelectedRegionKey}
