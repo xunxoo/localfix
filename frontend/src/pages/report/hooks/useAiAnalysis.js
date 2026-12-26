@@ -1,6 +1,8 @@
 import { useState } from "react";
 import { analyzeImage as analyzeImageRequest } from "../../../api/ai";
 import { checkDuplicateReport } from "../../../api/reports";
+import { readErrorMessage } from "../../../api/client";
+import { toast } from "../../../utils/toast";
 
 const duplicateConfirmMessage = (title, status) =>
     `100m 이내에 같은 유형의 신고가 이미 존재합니다.\n\n` +
@@ -18,6 +20,7 @@ export function useAiAnalysis() {
     const analyze = async ({ imageUrl, latitude, longitude, address }) => {
 
         setIsAnalyzing(true);
+        setDuplicateChecked(false);
 
         try {
 
@@ -26,7 +29,11 @@ export function useAiAnalysis() {
                 latitude,
                 longitude,
                 address
-            });
+            }).catch(() => null);
+
+            if (!response?.ok) {
+                throw new Error(await readErrorMessage(response, "AI 분석에 실패했습니다."));
+            }
 
             const aiResult = await response.json();
 
@@ -58,13 +65,20 @@ export function useAiAnalysis() {
     };
 
     // AI 분석을 거치지 않고 바로 등록하는 경우를 대비한 별도 중복 검사
-    const checkDuplicate = async ({ category, latitude, longitude }) => {
+    const checkDuplicate = async (report) => {
 
         if (duplicateChecked) {
             return true;
         }
 
-        const response = await checkDuplicateReport({ category, latitude, longitude });
+        const response = await checkDuplicateReport(report).catch(() => null);
+
+        // 중복 검사는 참고용이라, 하지 못해도 신고는 막지 않는다
+        if (!response?.ok) {
+            toast("중복 신고 검사를 하지 못해 건너뛰었습니다.");
+            return true;
+        }
+
         const duplicateResult = await response.json();
 
         if (duplicateResult && duplicateResult.duplicate) {

@@ -23,4 +23,7 @@ USER localfix
 
 EXPOSE 8081
 
+# 힙은 컨테이너 메모리(docker-compose.prod.yml의 mem_limit)의 절반까지. 나머지는 클래스, 스레드 등이 쓴다
+ENV JAVA_TOOL_OPTIONS="-XX:MaxRAMPercentage=50 -XX:+UseSerialGC"
+
 ENTRYPOINT ["java", "-jar", "app.jar"]

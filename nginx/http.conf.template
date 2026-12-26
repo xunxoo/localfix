@@ -1,0 +1,21 @@
+# 인증서가 아직 없을 때. 비밀번호가 암호화 없이 오가지 않게 사이트는 열지 않고, 인증서를 받을 길만 연다.
+server_tokens off;
+
+server {
+    listen 80 default_server;
+
+    location = /nginx-health {
+        access_log off;
+        return 204;
+    }
+
+    location /.well-known/acme-challenge/ {
+        root /var/www/certbot;
+    }
+
+    location / {
+        default_type text/plain;
+        charset utf-8;
+        return 503 "사이트를 준비하고 있어요.\n";
+    }
+}

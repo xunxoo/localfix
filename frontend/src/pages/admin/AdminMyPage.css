@@ -315,10 +315,6 @@
     .admin-mypage .admin-email {
         font-size: 13px;
     }
-
-    .admin-mypage .admin-profile-summary {
-        grid-template-columns: 1fr;
-    }
 }
 
 /* prefers-reduced-motion is handled globally in unified.css */

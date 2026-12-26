@@ -21,6 +21,7 @@ import {
     answerInquiry
 } from "../../api/inquiries";
 import { useAuth } from "../../context/AuthContext";
+import { toast } from "../../utils/toast";
 
 function InquiryDetailPage() {
 
@@ -57,7 +58,7 @@ function InquiryDetailPage() {
 
                 console.error(err);
 
-                alert("문의를 불러올 수 없습니다.");
+                toast("문의를 불러올 수 없습니다.");
 
                 navigate("/user/profile");
 
@@ -128,13 +129,13 @@ function InquiryDetailPage() {
 
             if (!response.ok) {
 
-                alert("삭제에 실패했습니다.");
+                toast("삭제에 실패했습니다.");
 
                 return;
 
             }
 
-            alert("삭제되었습니다.");
+            toast("삭제되었습니다.");
 
             navigate("/user/profile");
 
@@ -142,7 +143,7 @@ function InquiryDetailPage() {
 
             console.error(e);
 
-            alert("삭제 중 오류가 발생했습니다.");
+            toast("삭제 중 오류가 발생했습니다.");
 
         }
 
@@ -152,7 +153,7 @@ function InquiryDetailPage() {
 
         if (!answer.trim()) {
 
-            alert("답변을 입력해주세요.");
+            toast("답변을 입력해주세요.");
 
             return;
 
@@ -166,7 +167,7 @@ function InquiryDetailPage() {
 
             if (!response.ok) {
 
-                alert("답변 등록에 실패했습니다.");
+                toast("답변 등록에 실패했습니다.");
 
                 setIsSubmitting(false);
 
@@ -174,7 +175,7 @@ function InquiryDetailPage() {
 
             }
 
-            alert("답변이 등록되었습니다.");
+            toast("답변이 등록되었습니다.");
 
             setInquiry({
 
@@ -194,7 +195,7 @@ function InquiryDetailPage() {
 
             console.error(e);
 
-            alert("오류가 발생했습니다.");
+            toast("오류가 발생했습니다.");
 
             setIsSubmitting(false);
 

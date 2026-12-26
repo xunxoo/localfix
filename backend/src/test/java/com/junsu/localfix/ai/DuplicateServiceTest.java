@@ -34,11 +34,13 @@ class DuplicateServiceTest {
     @Mock
     private GeminiService geminiService;
 
+    private final AiDailyLimiter aiDailyLimiter = new AiDailyLimiter();
+
     private DuplicateService duplicateService;
 
     @BeforeEach
     void setUp() {
-        duplicateService = new DuplicateService(reportRepository, geminiService);
+        duplicateService = new DuplicateService(reportRepository, geminiService, aiDailyLimiter);
     }
 
     private ReportCreateRequest newRequest() {
@@ -59,7 +61,7 @@ class DuplicateServiceTest {
         given(reportRepository.findNearbyReportsWithin100m(anyDouble(), anyDouble(), anyString()))
                 .willReturn(List.of());
 
-        DuplicateCheckResponse response = duplicateService.checkDuplicateReport(newRequest());
+        DuplicateCheckResponse response = duplicateService.checkDuplicateReport(newRequest(), "user1");
 
         assertThat(response.isDuplicate()).isFalse();
         assertThat(response.isAiCheckSkipped()).isFalse();
@@ -86,7 +88,7 @@ class DuplicateServiceTest {
         given(geminiService.checkDuplicateWithAi(anyString(), anyString(), anyString(), anyString(), anyList()))
                 .willReturn(aiResult);
 
-        DuplicateCheckResponse response = duplicateService.checkDuplicateReport(newRequest());
+        DuplicateCheckResponse response = duplicateService.checkDuplicateReport(newRequest(), "user1");
 
         // candidate의 id가 null이라 duplicateReportId와 매칭되는 대상이 없어 중복 아님으로 처리됨
         assertThat(response.isDuplicate()).isFalse();
@@ -110,9 +112,31 @@ class DuplicateServiceTest {
         given(geminiService.checkDuplicateWithAi(anyString(), anyString(), anyString(), anyString(), anyList()))
                 .willReturn(fallback);
 
-        DuplicateCheckResponse response = duplicateService.checkDuplicateReport(newRequest());
+        DuplicateCheckResponse response = duplicateService.checkDuplicateReport(newRequest(), "user1");
 
         assertThat(response.isDuplicate()).isFalse();
         assertThat(response.isAiCheckSkipped()).isTrue();
+    }
+
+    @Test
+    void 하루_횟수를_다_쓰면_AI를_부르지_않고_건너뛴다() {
+
+        Report candidate = new Report(
+                "기존 신고", "기존 내용", ReportCategory.도로파손, "old.jpg",
+                ScoreLabel.보통, Priority.보통, "도로관리과", "이유", "writer1"
+        );
+
+        given(reportRepository.findNearbyReportsWithin100m(anyDouble(), anyDouble(), anyString()))
+                .willReturn(List.of(candidate));
+
+        for (int i = 0; i < AiDailyLimiter.USER_LIMIT; i++) {
+            aiDailyLimiter.tryUse("user1");
+        }
+
+        DuplicateCheckResponse response = duplicateService.checkDuplicateReport(newRequest(), "user1");
+
+        assertThat(response.isAiCheckSkipped()).isTrue();
+        verify(geminiService, never())
+                .checkDuplicateWithAi(anyString(), anyString(), anyString(), anyString(), anyList());
     }
 }

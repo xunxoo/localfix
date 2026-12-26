@@ -1,6 +1,6 @@
 import "./StatisticsCards.css";
 
-function StatisticsCards({ reports = [] }) {
+function StatisticsCards({ reports = [], loadFailed }) {
 
     const total = reports.length;
 
@@ -27,22 +27,22 @@ function StatisticsCards({ reports = [] }) {
 
                 <div className="statistics-card">
                     <div className="statistics-label">전체 신고</div>
-                    <div className="statistics-value">{total}</div>
+                    <div className="statistics-value">{loadFailed ? "-" : total}</div>
                 </div>
 
                 <div className="statistics-card">
                     <div className="statistics-label">접수</div>
-                    <div className="statistics-value">{received}</div>
+                    <div className="statistics-value">{loadFailed ? "-" : received}</div>
                 </div>
 
                 <div className="statistics-card">
                     <div className="statistics-label">처리중</div>
-                    <div className="statistics-value">{processing}</div>
+                    <div className="statistics-value">{loadFailed ? "-" : processing}</div>
                 </div>
 
                 <div className="statistics-card">
                     <div className="statistics-label">처리 완료</div>
-                    <div className="statistics-value">{completed}</div>
+                    <div className="statistics-value">{loadFailed ? "-" : completed}</div>
                 </div>
 
             </div>

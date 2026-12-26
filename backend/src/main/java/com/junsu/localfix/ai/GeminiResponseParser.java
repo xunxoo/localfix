@@ -24,7 +24,7 @@ public class GeminiResponseParser {
 
         } catch (Exception e) {
             log.error("Gemini 응답 파싱 실패", e);
-            throw new AiAnalysisException("AI 응답을 해석하는 중 오류가 발생했습니다: " + e.getMessage());
+            throw new AiAnalysisException();
         }
 
     }

@@ -101,12 +101,16 @@ async function request(path, { method = "GET", body, headers = {} } = {}, isRetr
         return request(path, { method, body, headers }, true);
     }
 
-    // 로그인 브루트포스/AI 비용 남용 방어용 rate limit — 백엔드 RateLimitFilter가 반환
-    if (response.status === 429) {
-        alert("요청이 너무 많습니다. 잠시 후 다시 시도해주세요.");
-    }
-
     return response;
+}
+
+// 실패한 응답에서 사용자에게 보여줄 문장만 꺼낸다 (입력값 오류는 첫 번째 항목의 안내).
+// 응답이 없거나(연결 실패) JSON이 아니면 fallback
+export async function readErrorMessage(response, fallback) {
+
+    const error = await response?.json().catch(() => null);
+
+    return error?.errors?.[0]?.message || error?.message || fallback;
 }
 
 export const apiClient = {

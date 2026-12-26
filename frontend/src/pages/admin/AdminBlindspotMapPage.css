@@ -69,3 +69,14 @@
     }
 
 }
+
+.blindspot-retry-btn {
+    margin-left: 10px;
+    padding: 6px 14px;
+    border: 1px solid var(--neutral-300);
+    border-radius: var(--radius-sm);
+    background: var(--neutral-white);
+    color: var(--neutral-700);
+    font-size: 13px;
+    font-weight: 700;
+}

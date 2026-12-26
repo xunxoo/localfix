@@ -4,6 +4,7 @@ import com.junsu.localfix.auth.dto.LoginRequest;
 import com.junsu.localfix.auth.dto.LoginResponse;
 import com.junsu.localfix.auth.dto.RegisterRequest;
 import com.junsu.localfix.auth.dto.TokenResponse;
+import com.junsu.localfix.common.exception.DuplicateEmailException;
 import com.junsu.localfix.common.exception.DuplicateLoginIdException;
 import com.junsu.localfix.common.exception.InvalidCredentialsException;
 import com.junsu.localfix.common.exception.InvalidRefreshTokenException;
@@ -15,6 +16,7 @@ import com.junsu.localfix.user.UserRole;
 import jakarta.servlet.http.HttpServletResponse;
 import jakarta.validation.Valid;
 import org.springframework.beans.factory.annotation.Value;
+import org.springframework.dao.DataIntegrityViolationException;
 import org.springframework.http.HttpHeaders;
 import org.springframework.http.ResponseCookie;
 import org.springframework.http.ResponseEntity;
@@ -62,9 +64,7 @@ public class AuthController {
     @PostMapping("/register")
     public String register(@Valid @RequestBody RegisterRequest request) {
 
-        if (userRepository.findByLoginId(request.getLoginId()).isPresent()) {
-            throw new DuplicateLoginIdException("이미 존재하는 아이디입니다.");
-        }
+        checkNotTaken(request);
 
         UserRole role = UserRole.USER;
 
@@ -83,9 +83,26 @@ public class AuthController {
                 role
         );
 
-        userRepository.save(user);
+        try {
+            userRepository.save(user);
+        } catch (DataIntegrityViolationException e) {
+            // 위 확인과 저장 사이에 같은 아이디나 이메일로 먼저 가입한 사람이 있는 경우
+            checkNotTaken(request);
+            throw e;
+        }
 
         return "회원가입 성공";
+    }
+
+    private void checkNotTaken(RegisterRequest request) {
+
+        if (userRepository.findByLoginId(request.getLoginId()).isPresent()) {
+            throw new DuplicateLoginIdException("이미 존재하는 아이디입니다.");
+        }
+
+        if (userRepository.findByEmail(request.getEmail()).isPresent()) {
+            throw new DuplicateEmailException("이미 사용 중인 이메일입니다.");
+        }
     }
 
     @PostMapping("/login")

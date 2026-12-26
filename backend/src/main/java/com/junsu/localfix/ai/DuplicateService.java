@@ -7,25 +7,32 @@ import com.junsu.localfix.report.dto.ReportCreateRequest;
 import com.junsu.localfix.report.ReportRepository;
 import lombok.extern.slf4j.Slf4j;
 import org.springframework.stereotype.Service;
-import org.springframework.transaction.annotation.Transactional;
 
 import java.util.List;
+import java.util.function.BooleanSupplier;
 
 @Slf4j
+// @Transactional을 붙이지 않는다: Gemini를 기다리는 동안 DB 연결을 잡고 있게 된다
 @Service
-@Transactional(readOnly = true)
 public class DuplicateService {
 
     private final ReportRepository reportRepository;
     private final GeminiService geminiService;
+    private final AiDailyLimiter aiDailyLimiter;
 
-    public DuplicateService(ReportRepository reportRepository, GeminiService geminiService) {
+    public DuplicateService(
+            ReportRepository reportRepository,
+            GeminiService geminiService,
+            AiDailyLimiter aiDailyLimiter
+    ) {
         this.reportRepository = reportRepository;
         this.geminiService = geminiService;
+        this.aiDailyLimiter = aiDailyLimiter;
     }
 
     // 기존 단순 카테고리/거리 메서드 대체를 위한 새로운 정밀 통합 메서드
-    public DuplicateCheckResponse checkDuplicateReport(ReportCreateRequest request) {
+    // 비교할 후보가 있어 AI를 부르게 되면 하루 횟수를 한 번 쓰고, 다 썼으면 AI 비교만 건너뛴다.
+    public DuplicateCheckResponse checkDuplicateReport(ReportCreateRequest request, String loginId) {
 
         DuplicateJudgement judgement = judgeDuplicate(
                 request.getImageUrl(),
@@ -33,7 +40,8 @@ public class DuplicateService {
                 request.getTitle(),
                 request.getContent(),
                 request.getLatitude(),
-                request.getLongitude()
+                request.getLongitude(),
+                () -> aiDailyLimiter.tryUse(loginId)
         );
 
         if (judgement.isDuplicate()) {
@@ -69,6 +77,19 @@ public class DuplicateService {
             Double latitude,
             Double longitude
     ) {
+        // AI 분석에 딸린 비교는 분석에서 이미 한 번 셌으므로 다시 세지 않는다
+        return judgeDuplicate(imageUrl, category, title, content, latitude, longitude, () -> true);
+    }
+
+    private DuplicateJudgement judgeDuplicate(
+            String imageUrl,
+            String category,
+            String title,
+            String content,
+            Double latitude,
+            Double longitude,
+            BooleanSupplier aiAllowed
+    ) {
 
         // 1. 위경도 기반 반경 100m + 같은 카테고리 + 접수/처리중 상태인 후보 목록 최대 5건 조회
         List<Report> nearbyReports = reportRepository.findNearbyReportsWithin100m(
@@ -78,6 +99,10 @@ public class DuplicateService {
         // 2. 주변에 조회되는 데이터가 아예 없다면 즉시 무효(False) 반환
         if (nearbyReports.isEmpty()) {
             return DuplicateJudgement.notDuplicate(false);
+        }
+
+        if (!aiAllowed.getAsBoolean()) {
+            return DuplicateJudgement.notDuplicate(true);
         }
 
         // 3. 후보가 존재한다면 Gemini AI 멀티모달 비교 수행 (후보 전체를 한 번의 호출로 비교)

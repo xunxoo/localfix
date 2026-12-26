@@ -9,10 +9,16 @@ export function useMyActivity(isAuthenticated) {
     const [reports, setReports] = useState([]);
     const [inquiries, setInquiries] = useState([]);
     const [user, setUser] = useState(null);
+    const [failed, setFailed] = useState({ reports: false, inquiries: false, user: false });
 
     useEffect(() => {
 
         if (!isAuthenticated) return;
+
+        const handleFailure = (key) => (error) => {
+            console.error(error);
+            setFailed(prev => ({ ...prev, [key]: true }));
+        };
 
         getMyReports()
             .then(res => {
@@ -25,7 +31,7 @@ export function useMyActivity(isAuthenticated) {
 
             })
             .then(data => setReports([...data].sort((a, b) => b.id - a.id)))
-            .catch(console.error);
+            .catch(handleFailure("reports"));
 
         getMyInquiries()
             .then(res => {
@@ -38,7 +44,7 @@ export function useMyActivity(isAuthenticated) {
 
             })
             .then(data => setInquiries([...data].sort((a, b) => b.id - a.id)))
-            .catch(console.error);
+            .catch(handleFailure("inquiries"));
 
         getMyInfo()
             .then(res => {
@@ -51,9 +57,9 @@ export function useMyActivity(isAuthenticated) {
 
             })
             .then(data => setUser(data))
-            .catch(console.error);
+            .catch(handleFailure("user"));
 
     }, [isAuthenticated]);
 
-    return { reports, inquiries, user };
+    return { reports, inquiries, user, failed };
 }

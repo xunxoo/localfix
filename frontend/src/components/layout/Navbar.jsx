@@ -1,4 +1,6 @@
-import { Link, useNavigate } from "react-router-dom";
+import { useEffect, useRef, useState } from "react";
+import { Link, useLocation, useNavigate } from "react-router-dom";
+import { Menu, X } from "lucide-react";
 import { useAuth } from "../../context/AuthContext";
 import LogoMark from "../common/LogoMark";
 import "./Navbar.css";
@@ -7,7 +9,36 @@ function Navbar() {
 
     const navigate = useNavigate();
 
+    const location = useLocation();
+
     const { loginId, role, logout: clearAuth } = useAuth();
+
+    // 휴대폰에서만 쓰는 메뉴 열림 상태 (넓은 화면에서는 메뉴가 항상 보인다)
+    const [isMenuOpen, setIsMenuOpen] = useState(false);
+    const menuButtonRef = useRef(null);
+
+    useEffect(() => {
+        setIsMenuOpen(false);
+    }, [location.key]);
+
+    useEffect(() => {
+
+        if (!isMenuOpen) return;
+
+        const closeOnEscape = (e) => {
+
+            if (e.key === "Escape") {
+                setIsMenuOpen(false);
+                menuButtonRef.current?.focus();
+            }
+
+        };
+
+        window.addEventListener("keydown", closeOnEscape);
+
+        return () => window.removeEventListener("keydown", closeOnEscape);
+
+    }, [isMenuOpen]);
 
     const logout = () => {
 
@@ -55,6 +86,23 @@ function Navbar() {
                     </div>
 
                 </Link>
+
+                <button
+                    ref={menuButtonRef}
+                    type="button"
+                    className="menu-toggle"
+                    aria-label={isMenuOpen ? "메뉴 닫기" : "메뉴 열기"}
+                    aria-expanded={isMenuOpen}
+                    aria-controls="navbar-collapse"
+                    onClick={() => setIsMenuOpen(open => !open)}
+                >
+                    {isMenuOpen ? <X size={24} /> : <Menu size={24} />}
+                </button>
+
+                <div
+                    id="navbar-collapse"
+                    className={`navbar-collapse ${isMenuOpen ? "open" : ""}`}
+                >
 
                 {/* ===========================
                     Menu
@@ -235,6 +283,8 @@ function Navbar() {
                         )
 
                     }
+
+                </div>
 
                 </div>
 

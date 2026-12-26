@@ -5,6 +5,8 @@ spring:
     password: ${DB_PASSWORD}
 
   jpa:
+    # 응답이 끝날 때까지 DB 연결을 잡고 있지 않게 한다
+    open-in-view: false
     properties:
       hibernate:
         format_sql: true
@@ -33,6 +35,7 @@ file:
 gemini:
   api-key: ${GEMINI_API_KEY}
   base-url: https://generativelanguage.googleapis.com/v1beta
+  model: ${GEMINI_MODEL:gemini-3.5-flash-lite}
 
 kakao:
   rest-api-key: ${KAKAO_REST_API_KEY}

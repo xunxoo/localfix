@@ -1,6 +1,5 @@
 import { useEffect, useMemo, useState } from "react";
 import { getRegionReportCounts } from "../api/admin";
-import { mockReportCounts } from "../data/mockReportCounts";
 import { buildRegionTable } from "../data/regionTable";
 import { provinceNameOf } from "../data/provinces";
 
@@ -13,6 +12,7 @@ export function useRegionData(provinceSlug) {
     const [reportCounts, setReportCounts] = useState(null);
     const [isLoading, setIsLoading] = useState(true);
     const [error, setError] = useState(null);
+    const [attempt, setAttempt] = useState(0);
 
     useEffect(() => {
 
@@ -28,14 +28,7 @@ export function useRegionData(provinceSlug) {
         setPopulation(null);
         setReportCounts(null);
 
-        import(`../assets/population/${provinceSlug}-population.json`)
-            .then(mod => {
-                if (!cancelled) {
-                    setPopulation(mod.default);
-                }
-            });
-
-        getRegionReportCounts(provinceNameOf(provinceSlug))
+        const loadCounts = getRegionReportCounts(provinceNameOf(provinceSlug))
             .then(res => {
 
                 if (!res.ok) {
@@ -44,11 +37,14 @@ export function useRegionData(provinceSlug) {
 
                 return res.json();
 
-            })
-            .then(data => {
+            });
+
+        Promise.all([import(`../assets/population/${provinceSlug}-population.json`), loadCounts])
+            .then(([mod, data]) => {
 
                 if (cancelled) return;
 
+                setPopulation(mod.default);
                 setReportCounts(data);
                 setIsLoading(false);
 
@@ -57,14 +53,9 @@ export function useRegionData(provinceSlug) {
 
                 if (cancelled) return;
 
-                console.error(
-                    "[BlindspotMap] 신고 집계 API 호출 실패, mock 데이터로 대체합니다.",
-                    err
-                );
+                console.error("[BlindspotMap] 신고 집계 불러오기 실패", err);
 
-                // mock 데이터는 충북 예시만 준비돼 있음 — 다른 도는 신고 0건으로 대체
-                setReportCounts(provinceSlug === "chungbuk" ? mockReportCounts : {});
-                setError("실시간 신고 데이터를 불러오지 못해 예시 데이터로 표시 중입니다.");
+                setError("신고 집계를 불러오지 못했습니다.");
                 setIsLoading(false);
 
             });
@@ -73,7 +64,7 @@ export function useRegionData(provinceSlug) {
             cancelled = true;
         };
 
-    }, [provinceSlug]);
+    }, [provinceSlug, attempt]);
 
     // population/reportCounts가 아직 로딩 전이면 BlindspotMap의 폴리곤 재생성
     // effect가 돌지 않도록 null 유지, 둘 다 준비됐을 때만 테이블 생성
@@ -82,6 +73,8 @@ export function useRegionData(provinceSlug) {
         [population, reportCounts]
     );
 
-    return { regions, isLoading, error };
+    const retry = () => setAttempt(n => n + 1);
+
+    return { regions, isLoading, error, retry };
 
 }

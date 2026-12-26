@@ -3,6 +3,7 @@ import { useNavigate } from "react-router-dom";
 
 import Navbar from "../../components/layout/Navbar";
 import Footer from "../../components/layout/Footer";
+import LoadError from "../../components/common/LoadError";
 import ProfileCard from "../../components/mypage/ProfileCard";
 import MyReportList from "../../components/mypage/MyReportList";
 import MyInquiryList from "../../components/mypage/MyInquiryList";
@@ -16,7 +17,7 @@ function MyPage() {
 
     const navigate = useNavigate();
     const { isAuthenticated } = useAuth();
-    const { reports, inquiries, user } = useMyActivity(isAuthenticated);
+    const { reports, inquiries, user, failed } = useMyActivity(isAuthenticated);
 
     const [tab, setTab] = useState("report");
 
@@ -54,6 +55,7 @@ function MyPage() {
                         user={user}
                         reports={reports}
                         inquiries={inquiries}
+                        failed={failed}
                         processingCount={processingCount}
                         completedCount={completedCount}
                     />
@@ -80,7 +82,11 @@ function MyPage() {
 
                         <div className="list-wrapper">
 
-                            {tab === "report" ? (
+                            {failed[tab === "report" ? "reports" : "inquiries"] ? (
+                                <LoadError
+                                    message={`${tab === "report" ? "신고" : "문의"} 목록을 불러오지 못했습니다.`}
+                                />
+                            ) : tab === "report" ? (
                                 <MyReportList
                                     reports={reports}
                                     onCardClick={(id) => navigate(`/reports/${id}`)}

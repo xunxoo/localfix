@@ -49,7 +49,7 @@ export default function ReportList({
                                         </span>
 
                                         <span className={`score-badge ${report.scoreLabel}`}>
-                                            우선순위 {report.scoreLabel}
+                                            위험도 {report.scoreLabel}
                                         </span>
 
                                     </div>

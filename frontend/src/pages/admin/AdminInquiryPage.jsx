@@ -2,19 +2,20 @@ import { useEffect, useState } from "react";
 import { useNavigate } from "react-router-dom";
 import Navbar from "../../components/layout/Navbar";
 import Footer from "../../components/layout/Footer";
+import LoadError from "../../components/common/LoadError";
 import InquiryToolbar from "../../components/inquiry/InquiryToolbar";
 import "./AdminInquiryPage.css";
 
 import { HelpCircle, MessageSquare } from "lucide-react";
 import { getInquiries } from "../../api/inquiries";
 import { useAuth } from "../../context/AuthContext";
-
 function AdminInquiryPage() {
     const navigate = useNavigate();
 
     const { role } = useAuth();
 
     const [inquiries, setInquiries] = useState([]);
+    const [loadFailed, setLoadFailed] = useState(false);
 
     const [keyword, setKeyword] = useState("");
     const [category, setCategory] = useState("all");
@@ -41,10 +42,14 @@ function AdminInquiryPage() {
     const loadInquiries = async () => {
         try {
             const response = await getInquiries();
+            if (!response.ok) {
+                throw new Error();
+            }
+
             const data = await response.json();
             setInquiries(data);
         } catch {
-            alert("문의 목록을 불러오지 못했습니다.");
+            setLoadFailed(true);
         }
     };
 
@@ -112,7 +117,9 @@ function AdminInquiryPage() {
                     {/* ===========================
                             Empty State
                     =========================== */}
-                    {inquiries.length === 0 && (
+                    {loadFailed && <LoadError message="문의 목록을 불러오지 못했습니다." />}
+
+                    {!loadFailed && inquiries.length === 0 && (
                         <div className="empty-box">
                             <HelpCircle size={48} />
                             <h3>등록된 문의사항이 없습니다.</h3>

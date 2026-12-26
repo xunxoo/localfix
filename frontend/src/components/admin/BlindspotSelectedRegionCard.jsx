@@ -15,7 +15,7 @@ function buildStatusLine(region, mode, rank, totalCount) {
 
 }
 
-function BlindspotSelectedRegionCard({ regions, selectedRegionKey, mode }) {
+function BlindspotSelectedRegionCard({ regions, emptyMessage, selectedRegionKey, mode }) {
 
     const region = regions && selectedRegionKey ? regions[selectedRegionKey] : null;
 
@@ -32,7 +32,9 @@ function BlindspotSelectedRegionCard({ regions, selectedRegionKey, mode }) {
 
             {!region && (
                 <p className="blindspot-selected-empty">
-                    지도에서 시군을 클릭하거나, 아래 순위 목록에서 지역을 선택하세요.
+                    {regions
+                        ? "지도에서 시군을 클릭하거나, 아래 순위 목록에서 지역을 선택하세요."
+                        : emptyMessage}
                 </p>
             )}
 

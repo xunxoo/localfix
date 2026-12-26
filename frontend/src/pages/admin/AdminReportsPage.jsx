@@ -3,6 +3,7 @@ import { useNavigate } from "react-router-dom";
 
 import Navbar from "../../components/layout/Navbar";
 import Footer from "../../components/layout/Footer";
+import LoadError from "../../components/common/LoadError";
 import ReportToolbar from "../../components/report/ReportToolbar";
 
 import "./AdminReportsPage.css";
@@ -11,7 +12,6 @@ import { FileText } from "lucide-react";
 import { getReports } from "../../api/reports";
 import ReportImage from "../../components/common/ReportImage";
 import { useAuth } from "../../context/AuthContext";
-
 function AdminReportsPage() {
 
     const navigate = useNavigate();
@@ -19,6 +19,7 @@ function AdminReportsPage() {
     const { role } = useAuth();
 
     const [reports, setReports] = useState([]);
+    const [loadFailed, setLoadFailed] = useState(false);
 
     const [keyword, setKeyword] = useState("");
     const [category, setCategory] = useState("all");
@@ -47,13 +48,17 @@ function AdminReportsPage() {
 
             const response = await getReports();
 
+            if (!response.ok) {
+                throw new Error();
+            }
+
             const data = await response.json();
 
             setReports(data);
 
         } catch {
 
-            alert("신고 목록을 불러오지 못했습니다.");
+            setLoadFailed(true);
 
         }
 
@@ -139,7 +144,9 @@ function AdminReportsPage() {
                             Empty
                     =========================== */}
 
-                    {reports.length === 0 && (
+                    {loadFailed && <LoadError message="신고 목록을 불러오지 못했습니다." />}
+
+                    {!loadFailed && reports.length === 0 && (
 
                         <div className="empty-box">
 
@@ -228,7 +235,7 @@ function AdminReportsPage() {
         </span>
 
                                             <span className={`score-badge ${report.scoreLabel}`}>
-            우선순위 {report.scoreLabel}
+            위험도 {report.scoreLabel}
         </span>
 
                                         </div>

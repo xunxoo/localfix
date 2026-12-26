@@ -1,16 +1,18 @@
 import { Bot } from "lucide-react";
 
 export default function AiResultPanel({
+    isManual,
     department,
     departmentReason,
     scoreLabel,
     priority,
     onScoreLabelChange,
     onPriorityChange,
-    onDepartmentChange
+    onDepartmentChange,
+    onDepartmentReasonChange
 }) {
 
-    const hasAiResult = department || scoreLabel || priority || departmentReason;
+    const hasAiResult = !isManual && (department || scoreLabel || priority || departmentReason);
 
     return (
 
@@ -127,6 +129,28 @@ export default function AiResultPanel({
                 </div>
 
             </div>
+
+            {isManual && (
+
+                <div className="form-section">
+
+                    <label className="section-label" htmlFor="report-reason">
+                        이유
+                    </label>
+
+                    <textarea
+                        id="report-reason"
+                        rows="3"
+                        maxLength={1000}
+                        className="textarea-field"
+                        placeholder="위험도와 담당 부서를 그렇게 고른 이유를 적어주세요."
+                        value={departmentReason}
+                        onChange={(e) => onDepartmentReasonChange(e.target.value)}
+                    />
+
+                </div>
+
+            )}
 
         </>
 

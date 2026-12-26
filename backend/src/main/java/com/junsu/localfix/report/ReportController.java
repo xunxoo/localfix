@@ -103,10 +103,11 @@ public class ReportController {
     // AI 중복 검사 (로그인 필요 — 비용 공격 방지)
     @PostMapping("/reports/check-duplicate")
     public DuplicateCheckResponse checkDuplicate(
-            @RequestBody ReportCreateRequest request
+            @RequestBody ReportCreateRequest request,
+            Authentication authentication
     ) {
 
-        return duplicateService.checkDuplicateReport(request);
+        return duplicateService.checkDuplicateReport(request, authentication.getName());
 
     }
 

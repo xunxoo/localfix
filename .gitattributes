@@ -1,0 +1,4 @@
+# 서버(리눅스)에서 도는 파일은 윈도우에서 받아도 줄바꿈이 LF여야 한다
+*.sh text eol=lf
+nginx/* text eol=lf
+.env.prod.example text eol=lf

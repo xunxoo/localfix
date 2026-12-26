@@ -10,7 +10,9 @@ import {
     createInquiry as createInquiryRequest,
     updateInquiry as updateInquiryRequest
 } from "../../api/inquiries";
+import { readErrorMessage } from "../../api/client";
 import { useAuth } from "../../context/AuthContext";
+import { toast } from "../../utils/toast";
 
 function InquiryCreatePage() {
 
@@ -56,20 +58,30 @@ function InquiryCreatePage() {
 
         if (!title || !content || !category) {
 
-            alert("모든 항목을 입력해주세요.");
+            toast("모든 항목을 입력해주세요.");
             return;
 
         }
 
         const payload = { title, content, category };
 
-        if (isEdit) {
-            await updateInquiryRequest(id, payload);
-        } else {
-            await createInquiryRequest(payload);
+        const response = await (
+            isEdit
+                ? updateInquiryRequest(id, payload)
+                : createInquiryRequest(payload)
+        ).catch(() => null);
+
+        if (!response?.ok) {
+
+            toast(await readErrorMessage(
+                response,
+                "문의를 저장하지 못했습니다. 잠시 후 다시 시도해주세요."
+            ));
+            return;
+
         }
 
-        alert(
+        toast(
             isEdit
                 ? "문의가 수정되었습니다."
                 : "문의가 등록되었습니다."

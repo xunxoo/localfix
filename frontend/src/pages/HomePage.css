@@ -51,17 +51,9 @@
     padding: 96px 20px 104px;
 }
 
-/* 모바일에서 내비게이션이 여러 줄로 쌓이는 만큼(Navbar.css 700px/480px 분기와 동일 기준)
-   히어로 상단 여백을 늘려 겹치지 않으면서도 하나의 배경으로 이어지도록 함 */
 @media (max-width: 700px) {
     .home .hero {
-        padding: 280px 20px 90px;
-    }
-}
-
-@media (max-width: 480px) {
-    .home .hero {
-        padding: 480px 20px 80px;
+        padding: 96px 20px 72px;
     }
 }
 

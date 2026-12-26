@@ -30,6 +30,7 @@ import AdminBlindspotMapPage from "./pages/admin/AdminBlindspotMapPage.jsx";
 
 import RoleRoute from "./components/common/RoleRoute";
 import ScrollToTop from "./components/common/ScrollToTop";
+import ToastHost from "./components/common/ToastHost";
 import { AuthProvider, useAuth } from "./context/AuthContext.jsx";
 
 // "/"는 실제 화면 없이 로그인 여부에 따라 /homepage 또는 /login으로 보내는
@@ -46,6 +47,7 @@ createRoot(document.getElementById("root")).render(
         <AuthProvider>
 
             <ScrollToTop />
+            <ToastHost />
 
             <Routes>
 

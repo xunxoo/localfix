@@ -7,6 +7,7 @@ import Footer from "../../components/layout/Footer";
 import "./AdminNoticeCreatePage.css";
 import { getNotice, updateNotice as updateNoticeRequest } from "../../api/notices";
 import { useAuth } from "../../context/AuthContext";
+import { toast } from "../../utils/toast";
 
 function NoticeEditPage() {
 
@@ -28,7 +29,7 @@ function NoticeEditPage() {
 
         if (role !== "ADMIN") {
 
-            alert("관리자만 접근 가능합니다.");
+            toast("관리자만 접근 가능합니다.");
 
             navigate("/");
 
@@ -70,13 +71,13 @@ function NoticeEditPage() {
 
         if (response.ok) {
 
-            alert("수정되었습니다.");
+            toast("수정되었습니다.");
 
             navigate(`/notices/${id}`);
 
         } else {
 
-            alert("수정 실패");
+            toast("수정 실패");
 
         }
 
