@@ -13,7 +13,8 @@ export default function ToastHost() {
 
             const item = { id: crypto.randomUUID?.() ?? Math.random(), message: e.detail };
 
-            setToasts(prev => [...prev, item]);
+            // 같은 알림이 떠 있으면 새것으로 바꿔서 쌓이지 않게 한다
+            setToasts(prev => [...prev.filter(t => t.message !== item.message), item]);
 
             setTimeout(
                 () => setToasts(prev => prev.filter(t => t !== item)),
