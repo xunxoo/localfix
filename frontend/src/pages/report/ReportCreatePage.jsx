@@ -291,9 +291,11 @@ function ReportCreatePage() {
 
             },
 
-            () => {
+            (err) => {
 
-                toast("현재 위치를 가져올 수 없습니다.");
+                toast(err.code === err.PERMISSION_DENIED
+                    ? "브라우저에서 위치 권한을 허용하거나 장소를 검색해주세요."
+                    : "현재 위치를 가져올 수 없습니다. 장소를 검색해주세요.");
 
             }
 
