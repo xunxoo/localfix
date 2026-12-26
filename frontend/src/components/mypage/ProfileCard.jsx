@@ -6,7 +6,7 @@ import {
     CheckCircle2
 } from "lucide-react";
 
-export default function ProfileCard({ user, reports, inquiries, processingCount, completedCount }) {
+export default function ProfileCard({ user, reports, inquiries, failed, processingCount, completedCount }) {
 
     if (!user) {
         return (
@@ -14,7 +14,7 @@ export default function ProfileCard({ user, reports, inquiries, processingCount,
             <section className="profile-card fade-up">
 
                 <div className="profile-loading">
-                    회원정보를 불러오는 중...
+                    {failed.user ? "회원정보를 불러오지 못했습니다." : "회원정보를 불러오는 중..."}
                 </div>
 
             </section>
@@ -54,7 +54,7 @@ export default function ProfileCard({ user, reports, inquiries, processingCount,
                         <FileText size={20} />
                         <div>
                             <small>전체 신고</small>
-                            <strong>{reports.length}</strong>
+                            <strong>{failed.reports ? "-" : reports.length}</strong>
                         </div>
                     </div>
 
@@ -62,7 +62,7 @@ export default function ProfileCard({ user, reports, inquiries, processingCount,
                         <Clock3 size={20} />
                         <div>
                             <small>처리중</small>
-                            <strong>{processingCount}</strong>
+                            <strong>{failed.reports ? "-" : processingCount}</strong>
                         </div>
                     </div>
 
@@ -70,7 +70,7 @@ export default function ProfileCard({ user, reports, inquiries, processingCount,
                         <CheckCircle2 size={20} />
                         <div>
                             <small>처리완료</small>
-                            <strong>{completedCount}</strong>
+                            <strong>{failed.reports ? "-" : completedCount}</strong>
                         </div>
                     </div>
 
@@ -78,7 +78,7 @@ export default function ProfileCard({ user, reports, inquiries, processingCount,
                         <MessageSquare size={20} />
                         <div>
                             <small>문의</small>
-                            <strong>{inquiries.length}</strong>
+                            <strong>{failed.inquiries ? "-" : inquiries.length}</strong>
                         </div>
                     </div>
 

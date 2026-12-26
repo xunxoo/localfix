@@ -6,6 +6,7 @@ import MapView from "../components/report/MapView";
 import StatisticsCards from "../components/report/StatisticsCards";
 import ReportToolbar from "../components/report/ReportToolbar";
 import ReportList from "../components/report/ReportList";
+import LoadError from "../components/common/LoadError";
 import NoticePopup from "../components/notice/NoticePopup";
 
 import "./HomePage.css";
@@ -19,6 +20,7 @@ function HomePage() {
 
     const {
         reports,
+        loadFailed,
         filteredReports,
         keyword,
         setKeyword,
@@ -134,7 +136,7 @@ function HomePage() {
                     통계
             ======================== */}
 
-            <StatisticsCards reports={reports} />
+            <StatisticsCards reports={reports} loadFailed={loadFailed} />
 
             {/* =======================
                     지도
@@ -205,13 +207,17 @@ function HomePage() {
                     onSortTypeChange={setSortType}
                 />
 
-                <ReportList
-                    reports={filteredReports}
-                    visibleCount={visibleCount}
-                    selectedReportId={selectedReportId}
-                    onCardClick={(id) => navigate(`/reports/${id}`)}
-                    onLoadMore={() => setVisibleCount(visibleCount + 5)}
-                />
+                {loadFailed ? (
+                    <LoadError message="신고 목록을 불러오지 못했습니다." />
+                ) : (
+                    <ReportList
+                        reports={filteredReports}
+                        visibleCount={visibleCount}
+                        selectedReportId={selectedReportId}
+                        onCardClick={(id) => navigate(`/reports/${id}`)}
+                        onLoadMore={() => setVisibleCount(visibleCount + 5)}
+                    />
+                )}
 
             </section>
 

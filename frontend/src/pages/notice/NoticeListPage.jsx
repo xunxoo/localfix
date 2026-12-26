@@ -3,6 +3,7 @@ import { useNavigate } from "react-router-dom";
 
 import Navbar from "../../components/layout/Navbar";
 import Footer from "../../components/layout/Footer";
+import LoadError from "../../components/common/LoadError";
 
 import "./NoticeListPage.css";
 
@@ -13,8 +14,6 @@ import {
 } from "lucide-react";
 import { getNotices } from "../../api/notices";
 import { useAuth } from "../../context/AuthContext";
-import { toast } from "../../utils/toast";
-
 function NoticeListPage() {
 
     const navigate = useNavigate();
@@ -22,6 +21,7 @@ function NoticeListPage() {
     const { role } = useAuth();
 
     const [notices, setNotices] = useState([]);
+    const [loadFailed, setLoadFailed] = useState(false);
     const [visibleCount, setVisibleCount] = useState(5);
 
     useEffect(() => {
@@ -34,13 +34,17 @@ function NoticeListPage() {
 
             const response = await getNotices();
 
+            if (!response.ok) {
+                throw new Error();
+            }
+
             const data = await response.json();
 
             setNotices(data);
 
         } catch {
 
-            toast("공지를 불러오지 못했습니다.");
+            setLoadFailed(true);
 
         }
 
@@ -100,9 +104,10 @@ function NoticeListPage() {
                             Empty
                     =========================== */}
 
-                    {
+                    {loadFailed && <LoadError message="공지를 불러오지 못했습니다." />}
 
-                        notices.length === 0 && (
+                    {
+                        !loadFailed && notices.length === 0 && (
 
                             <div className="empty-box">
 

@@ -1,10 +1,12 @@
 import { useEffect, useState } from "react";
 import { getReports } from "../api/reports";
+import { toast } from "../utils/toast";
 
 // 전체 신고 조회 + 검색/카테고리/정렬 필터링 + 목록 페이지네이션(더보기)
 export function useReports() {
 
     const [reports, setReports] = useState([]);
+    const [loadFailed, setLoadFailed] = useState(false);
     const [keyword, setKeyword] = useState("");
     const [category, setCategory] = useState("all");
     const [sortType, setSortType] = useState("latest");
@@ -13,8 +15,20 @@ export function useReports() {
     useEffect(() => {
 
         getReports()
-            .then(res => res.json())
-            .then(data => setReports(data));
+            .then(res => {
+
+                if (!res.ok) {
+                    throw new Error("신고 조회 실패");
+                }
+
+                return res.json();
+            })
+            .then(data => setReports(data))
+            .catch(error => {
+                console.error(error);
+                setLoadFailed(true);
+                toast("신고 목록을 불러오지 못했습니다.");
+            });
 
     }, []);
 
@@ -68,6 +82,7 @@ export function useReports() {
 
     return {
         reports,
+        loadFailed,
         filteredReports,
         keyword,
         setKeyword,

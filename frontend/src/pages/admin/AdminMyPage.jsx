@@ -20,6 +20,7 @@ function AdminMyPage() {
     // 기존 상태 유지
     const [reports, setReports] = useState([]);
     const [user, setUser] = useState(null);
+    const [failed, setFailed] = useState({ reports: false, user: false });
 
     useEffect(() => {
 
@@ -29,7 +30,12 @@ function AdminMyPage() {
             return;
         }
 
-        loadReports();
+        const handleFailure = (key) => (error) => {
+            console.error(error);
+            setFailed(prev => ({ ...prev, [key]: true }));
+        };
+
+        loadReports().catch(handleFailure("reports"));
 
         getMyInfo()
             .then(res => {
@@ -42,12 +48,16 @@ function AdminMyPage() {
 
             })
             .then(data => setUser(data))
-            .catch(console.error);
+            .catch(handleFailure("user"));
 
     }, [navigate, role]);
 
     const loadReports = async () => {
         const response = await getReports();
+        if (!response.ok) {
+            throw new Error("신고 조회 실패");
+        }
+
         const data = await response.json();
         setReports(data);
     };
@@ -113,28 +123,28 @@ function AdminMyPage() {
                                     <FileText size={20} />
                                     <div>
                                         <small>총 신고</small>
-                                        <strong>{totalReportCount}</strong>
+                                        <strong>{failed.reports ? "-" : totalReportCount}</strong>
                                     </div>
                                 </div>
                                 <div className="admin-summary-card">
                                     <Calendar size={20} />
                                     <div>
                                         <small>오늘 신고</small>
-                                        <strong>{todayReportCount}</strong>
+                                        <strong>{failed.reports ? "-" : todayReportCount}</strong>
                                     </div>
                                 </div>
                                 <div className="admin-summary-card">
                                     <Clock3 size={20} />
                                     <div>
                                         <small>처리중</small>
-                                        <strong>{processingCount}</strong>
+                                        <strong>{failed.reports ? "-" : processingCount}</strong>
                                     </div>
                                 </div>
                                 <div className="admin-summary-card">
                                     <CheckCircle2 size={20} />
                                     <div>
                                         <small>처리완료율</small>
-                                        <strong>{completedRate.toFixed(1)}%</strong>
+                                        <strong>{failed.reports ? "-" : `${completedRate.toFixed(1)}%`}</strong>
                                     </div>
                                 </div>
                             </div>
@@ -142,7 +152,7 @@ function AdminMyPage() {
                         </div>
                     ) : (
                         <div className="admin-profile-loading">
-                            관리자 정보를 불러오는 중...
+                            {failed.user ? "관리자 정보를 불러오지 못했습니다." : "관리자 정보를 불러오는 중..."}
                         </div>
                     )}
 

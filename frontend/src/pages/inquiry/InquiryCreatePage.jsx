@@ -10,6 +10,7 @@ import {
     createInquiry as createInquiryRequest,
     updateInquiry as updateInquiryRequest
 } from "../../api/inquiries";
+import { readErrorMessage } from "../../api/client";
 import { useAuth } from "../../context/AuthContext";
 import { toast } from "../../utils/toast";
 
@@ -64,10 +65,20 @@ function InquiryCreatePage() {
 
         const payload = { title, content, category };
 
-        if (isEdit) {
-            await updateInquiryRequest(id, payload);
-        } else {
-            await createInquiryRequest(payload);
+        const response = await (
+            isEdit
+                ? updateInquiryRequest(id, payload)
+                : createInquiryRequest(payload)
+        ).catch(() => null);
+
+        if (!response?.ok) {
+
+            toast(await readErrorMessage(
+                response,
+                "문의를 저장하지 못했습니다. 잠시 후 다시 시도해주세요."
+            ));
+            return;
+
         }
 
         toast(
